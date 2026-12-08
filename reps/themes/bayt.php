@@ -31,7 +31,7 @@ $count = fn(array $s): string => count($s['items']) . ' ' . (count($s['items']) 
 $sadu = '<div class="sadu" aria-hidden="true"></div>';
 
 $card = fn(array $s): string => '<a class="svc rv" href="' . e($u('/services/' . $s['slug'])) . '"><span class="im">' . $pic($s['key'], $s['name'], '', true, '(max-width:760px) 100vw, 25vw') . '</span>'
-    . '<b>' . e($s['name']) . '</b><small>' . e($s['short']) . '</small></a>';
+    . '<span class="tx"><b>' . e($s['name']) . '</b><small>' . e($s['short']) . '</small></span><span class="go" aria-hidden="true">' . $K['arrow'] . '</span></a>';
 
 $pghero = function (string $title, string $lead, array $trail, string $photo = 'door') use ($crumbs, $pic, $sadu): string {
     return '<section class="pg"><div class="pg-bg">' . $pic($photo, '', '', false, '100vw') . '</div><div class="wrap pg-in">' . $crumbs($trail)
@@ -50,7 +50,8 @@ $slides = [
 ];
 $sample = $waBase . "\nالخدمة: " . ($bySec['elder']['name'] ?? 'كبار السن') . "\nالرعاية: لأبوي أو أمي\nالمدة: شهري\nالمدينة: الرياض\n(" . $K['code'] . ')';
 
-echo $K['head']('bayt', '#0a1d5c', $K['fonts']('family=IBM+Plex+Sans+Arabic:wght@400;500;600&family=Readex+Pro:wght@500;600'));
+$items = array_sum(array_map(fn($s) => count($s['items']), $sections));
+echo $K['head']('bayt', '#0a1d5c', '<link rel="preload" href="/fonts/thmanyah/thmanyah-sans-Bold.woff2" as="font" type="font/woff2" crossorigin><link rel="preload" href="/fonts/thmanyah/thmanyah-sans-Regular.woff2" as="font" type="font/woff2" crossorigin>');
 ?>
 <body class="b p-<?= e($page) ?>">
 <a class="skip" href="#main">تخطَّ إلى المحتوى</a>
@@ -75,13 +76,22 @@ echo $K['head']('bayt', '#0a1d5c', $K['fonts']('family=IBM+Plex+Sans+Arabic:wght
     </div></div>
   </div>
   <?php endforeach; ?>
+  <div class="hcard" aria-hidden="true"><span class="ic"><?= $I['cal'] ?></span><span><b>اشتراك من شهر حتى سنة</b><small>فريق ثابت يتابع الحالة</small></span></div>
+  <div class="hnav"><span class="cnt"><b data-cur>01</b> / <?= sprintf('%02d', count($slides)) ?></span><span class="bar"><i data-bar></i></span></div>
   <div class="dots" role="tablist" aria-label="اختر الشريحة"><?php foreach ($slides as $i => $s): ?><button type="button" role="tab" aria-label="الشريحة <?= $i + 1 ?>" aria-selected="<?= $i === 0 ? 'true' : 'false' ?>"></button><?php endforeach; ?></div>
   <?= $sadu ?>
 </section>
 
+<section class="stats" aria-label="أرقام المركز"><div class="wrap"><ul class="stats-c">
+  <li><b><bdi dir="ltr">+<span data-count="<?= $staff ?>"><?= $staff ?></span></bdi></b><span>كادر صحي مرخّص</span></li>
+  <li><b data-count="13">13</b><span>منطقة نغطيها في المملكة</span></li>
+  <li><b><bdi dir="ltr">24/7</bdi></b><span>متابعة على مدار الساعة</span></li>
+  <li><b data-count="<?= $items ?>"><?= $items ?></b><span>خدمة طبية منزلية</span></li>
+</ul></div></section>
+
 <section class="sec who"><div class="wrap who-g">
   <div class="who-ph rv"><?= $pic('together', 'ممرضة من المركز مع سيدة مسنّة في بيتها', '', true, '(max-width:860px) 90vw, 40vw') ?>
-    <div class="badge"><b><bdi dir="ltr">+<span data-count="<?= $staff ?>"><?= $staff ?></span></bdi></b><span>كادر صحي<br>مرخّص</span></div></div>
+    <div class="badge"><span class="ic"><?= $I['team'] ?></span><span>ممرض أو ممرضة<br>حسب تفضيلكم</span></div></div>
   <div class="who-t rv"><span class="ey">من نحن</span><h2>وش هو مركز أفنان الفائقة؟</h2>
     <p class="lead"><?= e($K['about'][0][1]) ?></p>
     <p><?= e($K['about'][2][1]) ?></p>
@@ -98,17 +108,17 @@ echo $K['head']('bayt', '#0a1d5c', $K['fonts']('family=IBM+Plex+Sans+Arabic:wght
 <section class="sec svcs"><div class="wrap">
   <div class="sh c rv"><h2>خدماتنا</h2><p><?= e($K['lead']['services']) ?></p></div>
   <div class="svc-row"><?php foreach (['elder', 'nurse', 'rehab', 'kids'] as $k) { if (isset($bySec[$k])) echo $card($bySec[$k]); } ?></div>
-  <div class="acts c rv"><a class="btn btn-g" href="<?= e($u('/services')) ?>"><span>كل الخدمات الطبية المنزلية</span><?= $K['arrow'] ?></a></div>
+  <div class="more rv"><span>وأيضًا:</span><?php foreach (['med', 'lab'] as $k): if (isset($bySec[$k])): ?><a href="<?= e($secUrl($k)) ?>"><?= e($bySec[$k]['name']) ?></a><?php endif; endforeach; ?><a class="btn btn-g" href="<?= e($u('/services')) ?>"><span>كل الخدمات</span><?= $K['arrow'] ?></a></div>
 </div></section>
 
 <section class="steps" aria-labelledby="st-h"><div class="wrap steps-g">
+  <div class="steps-ph" aria-hidden="true"><span class="disc"></span><?= $pic('point', '', '', true, '(max-width:860px) 70vw, 34vw') ?></div>
   <div class="steps-t rv"><span class="ey">كيف نبدأ</span><h2 id="st-h">من أول رسالة<br>إلى أول يوم رعاية</h2>
     <div class="st-view" data-steps>
       <?php foreach ($K['steps'] as $i => [$t, $p]): ?><div class="st<?= $i === 0 ? ' on' : '' ?>" id="st-<?= $i ?>" role="tabpanel"<?= $i ? ' hidden' : '' ?>><span class="n">الخطوة <?= $i + 1 ?></span><b><?= e($t) ?></b><p><?= e($p) ?></p></div><?php endforeach; ?>
       <div class="st-nav" role="tablist" aria-label="خطوات البدء"><?php foreach ($K['steps'] as $i => [$t]): ?><button type="button" role="tab" aria-controls="st-<?= $i ?>" aria-selected="<?= $i === 0 ? 'true' : 'false' ?>"><span><?= $i + 1 ?></span><small><?= e($t) ?></small></button><?php endforeach; ?></div>
     </div>
   </div>
-  <div class="steps-ph" aria-hidden="true"><span class="disc"></span><?= $pic('point', '', '', true, '(max-width:860px) 70vw, 34vw') ?></div>
 </div></section>
 
 <section class="sec phone"><div class="wrap phone-g">
@@ -193,12 +203,12 @@ echo $K['head']('bayt', '#0a1d5c', $K['fonts']('family=IBM+Plex+Sans+Arabic:wght
 <script>(function(){var d=document,RM=matchMedia('(prefers-reduced-motion: reduce)').matches;
 var h=d.querySelector('.hdr');var sc=function(){h&&h.classList.toggle('scrolled',scrollY>8)};addEventListener('scroll',sc,{passive:true});sc();
 var hero=d.querySelector('.hero');if(hero){var sl=[].slice.call(hero.querySelectorAll('.sl')),bt=[].slice.call(hero.querySelectorAll('.dots button')),cur=0,tm=null;
-var go=function(n){cur=(n+sl.length)%sl.length;sl.forEach(function(s,i){var on=i===cur;s.classList.toggle('on',on);if(on){s.removeAttribute('aria-hidden');var im=s.querySelector('img');im&&im.removeAttribute('loading')}else s.setAttribute('aria-hidden','true')});bt.forEach(function(b,i){b.setAttribute('aria-selected',i===cur)})};
+var go=function(n){cur=(n+sl.length)%sl.length;sl.forEach(function(s,i){var on=i===cur;s.classList.toggle('on',on);if(on){s.removeAttribute('aria-hidden');var im=s.querySelector('img');im&&im.removeAttribute('loading')}else s.setAttribute('aria-hidden','true')});bt.forEach(function(b,i){b.setAttribute('aria-selected',i===cur)});var c=hero.querySelector('[data-cur]');if(c)c.textContent=('0'+(cur+1)).slice(-2);var br=hero.querySelector('[data-bar]');if(br&&!RM){br.style.transition='none';br.style.transform='scaleX(0)';br.offsetWidth;br.style.transition='transform 6.5s linear';br.style.transform='scaleX(1)'}};
 var play=function(){if(RM)return;clearInterval(tm);tm=setInterval(function(){go(cur+1)},6500)};
 bt.forEach(function(b,i){b.addEventListener('click',function(){go(i);play()})});
 hero.addEventListener('focusin',function(){clearInterval(tm)});hero.addEventListener('mouseenter',function(){clearInterval(tm)});hero.addEventListener('mouseleave',play);
 var x0=null;hero.addEventListener('touchstart',function(e){x0=e.touches[0].clientX},{passive:true});hero.addEventListener('touchend',function(e){if(x0===null)return;var dx=e.changedTouches[0].clientX-x0;if(Math.abs(dx)>50){go(cur+(dx>0?1:-1));play()}x0=null});
-play()}
+go(0);play()}
 [].forEach.call(d.querySelectorAll('[data-steps]'),function(w){var ps=[].slice.call(w.querySelectorAll('.st')),bs=[].slice.call(w.querySelectorAll('.st-nav button'));var show=function(i){ps.forEach(function(p,j){p.hidden=i!==j;p.classList.toggle('on',i===j)});bs.forEach(function(b,j){b.setAttribute('aria-selected',i===j)})};bs.forEach(function(b,i){b.addEventListener('click',function(){show(i)})})});
 var cnt=function(e){var to=+e.dataset.count;if(RM){e.textContent=to;return}var t0=performance.now();var f=function(t){var k=Math.min(1,(t-t0)/1300);e.textContent=Math.round(to*(1-Math.pow(1-k,3)));if(k<1)requestAnimationFrame(f)};requestAnimationFrame(f)};
 var cs=[].slice.call(d.querySelectorAll('[data-count]'));if('IntersectionObserver' in window&&!RM){var co=new IntersectionObserver(function(es){es.forEach(function(x){if(x.isIntersecting){cnt(x.target);co.unobserve(x.target)}})},{threshold:.6});cs.forEach(function(e){co.observe(e)})}
