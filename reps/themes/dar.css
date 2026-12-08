@@ -1,0 +1,100 @@
+/* Theme «دار» (care1): tasteskill's system (/tk) with the dealt palette linen-harbour; this file holds the
+   tokens, the Arabic type, the right-to-left fixes and the few page parts the kit has no recipe for. */
+:root {
+  --p-bg: #f3f1ec; --p-surface: #e6e2d9; --p-ink: #1d2530; --p-muted: #5a6270;
+  --p-accent: #2c5877; --p-accent-ink: #ffffff; --p-action: #2c5877; --p-action-ink: #ffffff;
+  --p-inv-bg: #1d2530; --p-inv-surface: #29313b; --p-inv-ink: #f3f1ec; --p-inv-muted: #9a9d9f;
+  --p-inv-accent: #f3f1ec; --p-inv-accent-ink: #1d2530; --p-inv-action: #f3f1ec; --p-inv-action-ink: #1d2530;
+  --font-display: "IBM Plex Sans Arabic", system-ui, sans-serif;
+  --font-text: "IBM Plex Sans Arabic", system-ui, sans-serif;
+  --display-weight: 500;
+  --display-tracking: 0; --display-tracking-xl: 0;
+  --k-bg: #f3f1ec; --k-fg: #1d2530; --k-muted: #5a6270; --k-acc: #2c5877; --k-line: rgba(29,37,48,.12); --k-soft: #e6e2d9; --k-r: 16px; --k-font: "IBM Plex Sans Arabic", system-ui, sans-serif; --k-wa: #2c5877;
+}
+/* Arabic: no tracking, taller leading so dots and marks never clip */
+html[dir="rtl"] body { letter-spacing: 0; }
+html[dir="rtl"] :is(h1, h2, h3, .t-lead, .hero__lead) { letter-spacing: 0 !important; }
+html[dir="rtl"] h1 { line-height: 1.3 !important; }
+html[dir="rtl"] h2 { line-height: 1.4 !important; }
+.k-float { display: none !important; }
+
+/* the logo: the client's own mark beside the name */
+.nav__logo { display: inline-flex; align-items: center; gap: 10px; }
+.nav__logo img { width: 40px; height: auto; flex: none; }
+.footer--dark .nav__logo img { background: #fff; border-radius: 8px; padding: 3px; }
+
+/* the drawn arrow points the way the page reads */
+html[dir="rtl"] .m-arrow { scale: -1 1; margin-right: 0; margin-left: -2px; }
+html[dir="rtl"] .btn--arrow::after, html[dir="rtl"] .link::after { content: "\2190"; }
+html[dir="rtl"] :is(.btn--arrow, .link):hover::after { transform: translateX(-3px); }
+html[dir="rtl"] .rows li > a.rows__name { text-decoration: none; color: inherit; }
+.rows li > a.rows__name:hover { color: var(--accent); }
+
+/* hero box on the calm side: in a right-to-left page the start side is the right */
+html[dir="rtl"] .hero--photo[data-calm="right"] .hero__text { margin-left: 0; margin-right: auto; }
+.hero--photo .hero__lead { max-width: 42ch; }
+
+/* breadcrumbs on the inner pages */
+.crumbs { display: flex; flex-wrap: wrap; gap: 8px; font-size: var(--t-small, 14px); color: var(--muted); margin-bottom: 16px; }
+.crumbs a { text-decoration: none; color: inherit; }
+.crumbs a:hover { color: var(--ink); }
+
+/* steps: numbered rows */
+.dar-steps { counter-reset: st; }
+.dar-steps > li { grid-template-columns: 40px minmax(0, 1fr); }
+.dar-steps > li::before { counter-increment: st; content: counter(st); grid-row: 1 / span 2; font: 500 var(--t-h3, 24px)/1 var(--font-display); color: var(--accent); }
+.dar-steps > li > p { grid-column: 2; }
+.dar-develop { margin: 0; border-radius: var(--r-lg); overflow: hidden; height: min(560px, var(--ly-fit, 560px)); }
+.dar-develop > img { display: block; width: 100%; height: 100%; object-fit: cover; object-position: 50% 40%; }
+@media (max-width: 1023px) { .dar-develop { height: auto; aspect-ratio: 4 / 3; margin-top: var(--s-7, 32px); } }
+
+/* what every plan includes */
+.dar-incl { list-style: none; padding: 0; margin: var(--s-5, 20px) 0 0; display: grid; gap: 10px; }
+.dar-incl li { position: relative; padding-inline-start: 26px; }
+.dar-incl li::before { content: ""; position: absolute; inset-inline-start: 2px; top: .7em; width: 12px; height: 6px; border-inline-start: 1.5px solid var(--accent); border-bottom: 1.5px solid var(--accent); transform: translateY(-60%) rotate(-45deg); }
+.card--plan { display: flex; flex-direction: column; gap: 8px; }
+.card--plan .btn { margin-top: auto; align-self: flex-start; }
+
+/* the request form (sent to WhatsApp, never stored) */
+.dar-facts { margin: var(--s-6, 24px) 0 0; display: grid; gap: 0; border-top: 1px solid var(--line); }
+.dar-facts > div { display: flex; justify-content: space-between; gap: 16px; padding: 12px 0; border-bottom: 1px solid var(--line); }
+.dar-facts dt { color: var(--muted); }
+.dar-facts dd { margin: 0; text-align: end; }
+.dar-form { display: grid; gap: 16px; background: var(--bg); border-radius: var(--r-lg); padding: clamp(20px, 3vw, 36px); }
+.dar-row { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+.dar-form label { display: grid; gap: 6px; font-weight: 500; }
+.dar-form input, .dar-form select { width: 100%; min-height: 48px; border: 1px solid var(--line-strong, rgba(0,0,0,.2)); border-radius: var(--r-sm, 10px); background: #fff; padding: 0 14px; font: 400 16px var(--font-text); color: var(--p-ink); }
+.dar-form input:focus-visible, .dar-form select:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.dar-form .btn { justify-self: start; }
+@media (max-width: 639px) { .dar-row { grid-template-columns: 1fr; } .dar-form .btn { justify-self: stretch; } }
+
+/* section pages */
+.dar-items { display: grid; gap: var(--s-8, 40px); }
+.dar-item h2 { font-size: var(--t-h3, 28px); }
+.dar-item > p { color: var(--muted); margin-top: 8px; }
+.dar-item h3 { font-size: var(--t-small, 14px); color: var(--muted); font-weight: 500; margin-top: 20px; }
+.dar-side { position: sticky; top: 96px; }
+.dar-side .btn-row { flex-direction: column; align-items: stretch; }
+@media (max-width: 1023px) { .dar-side { position: static; } }
+.dar-prose h2 { font-size: var(--t-h3, 28px); margin-top: var(--s-8, 40px); }
+.dar-prose h2:first-child { margin-top: 0; }
+.dar-prose p { color: var(--muted); margin-top: 8px; }
+.dar-phead .hero-copy { align-self: center; }
+
+/* close: the head row, then the photograph */
+.dar-close-head { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-end; gap: 20px; }
+.dar-close-head h2 { font-size: var(--t-h2, 40px); }
+.dar-close-photo { margin-top: var(--s-7, 32px); border-radius: var(--r-lg); overflow: hidden; aspect-ratio: 21 / 8; }
+.dar-close-photo img { width: 100%; height: 100%; object-fit: cover; object-position: 50% 35%; }
+@media (max-width: 639px) { .dar-close-photo { aspect-ratio: 4 / 3; } .dar-close-head .btn { width: 100%; justify-content: center; } }
+
+/* payment marks in the legal row */
+.footer__legal ul.k-pay { display: flex; flex-wrap: wrap; gap: 6px; list-style: none; padding: 0; margin: 0; }
+.k-pay li { background: #fff; border-radius: 6px; padding: 4px 8px; }
+.k-pay img { height: 18px; width: auto; }
+
+/* plans: the photograph under what every plan includes fills the column */
+.dar-plan-photo { margin-top: var(--s-6, 24px); border-radius: var(--r-lg); overflow: hidden; aspect-ratio: 4 / 3; }
+.dar-plan-photo img { width: 100%; height: 100%; object-fit: cover; }
+html[dir="rtl"][data-buttons="arrow"] :is(.btn--primary, .btn--secondary)::after { scale: -1 1; margin-right: 0; margin-left: -2px; }
+@media (hover: hover) and (pointer: fine) { html[dir="rtl"][data-buttons="arrow"] .btn:hover::after { transform: translateX(-3px); } }

@@ -17,7 +17,7 @@
    "code": "CARE1",
    "name": "حسان الخالد",
    "slug": "care1",
-   "theme": "bento",
+   "theme": "noor",
    "subdomains": [
     "care1"
    ],
@@ -31,7 +31,7 @@
    "code": "CARE2",
    "name": "مركز أفنان الفائقة",
    "slug": "care2",
-   "theme": "safwa",
+   "theme": "qissa",
    "subdomains": [
     "care2"
    ],
@@ -45,7 +45,7 @@
    "code": "CARE3",
    "name": "مركز أفنان الفائقة",
    "slug": "care3",
-   "theme": "rawda",
+   "theme": "waha",
    "subdomains": [
     "care3"
    ],
