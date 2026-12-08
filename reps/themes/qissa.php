@@ -215,7 +215,7 @@ echo str_replace('<html lang="ar" dir="rtl">', '<html lang="ar" dir="rtl" class=
       <div><h4>روابط</h4><ul><li><a href="<?= e($u('/about')) ?>">من نحن</a></li><li><a href="<?= $hp ?>#programs">برامج الرعاية</a></li><li></li><li><a href="<?= $hp ?>#faq">الأسئلة الشائعة</a></li><li><a href="<?= e($u('/contact')) ?>">تواصل معنا</a></li></ul></div>
       <div><h4>تواصل معنا</h4><ul><li>اتصال وواتساب</li><li class="ph" style="color:var(--on-night)"><?= e($shown) ?></li><li>على مدار الساعة، طوال الأسبوع</li><li>جميع مناطق المملكة العربية السعودية</li></ul></div>
     </div>
-    <div class="pay"><small>وسائل الدفع</small><span><img src="img/pay/mada.png" alt="mada" loading="lazy"></span><span><img src="img/pay/visa.png" alt="visa" loading="lazy"></span><span><img src="img/pay/applepay.png" alt="applepay" loading="lazy"></span><span><img src="img/pay/stcpay.png" alt="stcpay" loading="lazy"></span><span><img src="img/pay/tabby.png" alt="tabby" loading="lazy"></span><span><img src="img/pay/tamara.png" alt="tamara" loading="lazy"></span><span><img src="img/pay/hala.png" alt="hala" loading="lazy"></span><span><img src="img/pay/sab.png" alt="sab" loading="lazy"></span><span><img src="img/pay/sifi.png" alt="sifi" loading="lazy"></span></div>
+    <div class="pay"><small>وسائل الدفع</small><span><img src="/img/pay/mada.png" alt="mada" loading="lazy"></span><span><img src="/img/pay/visa.png" alt="visa" loading="lazy"></span><span><img src="/img/pay/applepay.png" alt="applepay" loading="lazy"></span><span><img src="/img/pay/stcpay.png" alt="stcpay" loading="lazy"></span><span><img src="/img/pay/tabby.png" alt="tabby" loading="lazy"></span><span><img src="/img/pay/tamara.png" alt="tamara" loading="lazy"></span><span><img src="/img/pay/hala.png" alt="hala" loading="lazy"></span><span><img src="/img/pay/sab.png" alt="sab" loading="lazy"></span><span><img src="/img/pay/sifi.png" alt="sifi" loading="lazy"></span></div>
     <div class="ft-bot"><span>© 2026 مركز أفنان الفائقة للخدمات الطبية</span><span>جميع مناطق المملكة العربية السعودية</span></div>
   </div>
 </footer>
@@ -252,7 +252,7 @@ echo str_replace('<html lang="ar" dir="rtl">', '<html lang="ar" dir="rtl" class=
   </div>
 </div>
 
-<div class="sv" id="sv" role="dialog" aria-modal="true" aria-label="قصص أفنان" aria-hidden="true"><div class="sv-bars" id="svBars"></div><img class="sv-img" id="svImg" src="" alt=""><div class="sv-shade"></div><button class="sv-x" id="svX" type="button" aria-label="إغلاق">×</button><div class="sv-tap sv-p" id="svPrev"></div><div class="sv-tap sv-n" id="svNext"></div><div class="sv-copy"><small id="svT"></small><b id="svH"></b><p id="svP"></p><a class="btn" id="svCta" href="#">.</a></div></div>
+<div class="sv" id="sv" role="dialog" aria-modal="true" aria-label="قصص أفنان" aria-hidden="true"><div class="sv-bars" id="svBars"></div><img class="sv-img" id="svImg" alt=""><div class="sv-shade"></div><button class="sv-x" id="svX" type="button" aria-label="إغلاق">×</button><div class="sv-tap sv-p" id="svPrev"></div><div class="sv-tap sv-n" id="svNext"></div><div class="sv-copy"><small id="svT"></small><b id="svH"></b><p id="svP"></p><a class="btn" id="svCta" href="#">.</a></div></div>
 
 
 <script>window.AFN_WA=<?= json_encode((string) $rep['phone']) ?>;window.AFN_CODE=<?= json_encode((string) $rep['code']) ?>;

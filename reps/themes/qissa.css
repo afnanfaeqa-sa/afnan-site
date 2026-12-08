@@ -819,3 +819,4 @@ html,body{overflow-x:clip}
 .items2 h3{font-family:var(--display,inherit);font-size:24px;color:var(--navy)}
 .items2 article>p{margin-top:8px;color:var(--ink-soft,#566176)}
 .items2 h4{margin:16px 0 8px;font-size:15px;color:var(--gold-deep,#9a7a2e)}
+@media (max-width:900px){.prg .ask,.lnk{display:inline-flex;align-items:center;min-height:44px}}
