@@ -301,9 +301,9 @@ em{font-style:normal;color:var(--green)}
 .js .m-row.rv li{opacity:0;transform:translateY(8px);transition:opacity .5s,transform .5s}
 .js .m-row.rv.in li{opacity:1;transform:none}
 .js .m-row.rv.in li:nth-child(1){transition-delay:.35s}.js .m-row.rv.in li:nth-child(2){transition-delay:.45s}.js .m-row.rv.in li:nth-child(3){transition-delay:.55s}
-.js .m-story-art.rv{clip-path:inset(0 0 100% 0);opacity:1;transform:none;transition:clip-path 1.2s cubic-bezier(.7,0,.2,1)}
+.js .m-story-art.rv{clip-path:inset(0 0 97% 0);opacity:1;transform:none;transition:clip-path 1.2s cubic-bezier(.7,0,.2,1)}
 .js .m-story-art.rv.in{clip-path:inset(0 0 0 0)}
-.js .m-band figure.rv{clip-path:inset(0 100% 0 0 round 24px);opacity:1;transform:none;transition:clip-path 1.3s cubic-bezier(.7,0,.2,1)}
+.js .m-band figure.rv{clip-path:inset(0 97% 0 0 round 24px);opacity:1;transform:none;transition:clip-path 1.3s cubic-bezier(.7,0,.2,1)}
 .js .m-band figure.rv.in{clip-path:inset(0 0 0 0 round 24px)}
 .js .m-steps li.rv::before{transform:scale(0);transition:transform .6s .25s cubic-bezier(.3,1.6,.5,1)}
 .js .m-steps li.rv.in::before{transform:scale(1)}
