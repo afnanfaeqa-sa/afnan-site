@@ -45,7 +45,7 @@
    "code": "CARE3",
    "name": "مركز أفنان الفائقة",
    "slug": "care3",
-   "theme": "madar",
+   "theme": "rawda",
    "subdomains": [
     "care3"
    ],
@@ -59,7 +59,7 @@
    "code": "CARE4",
    "name": "مركز أفنان الفائقة",
    "slug": "care4",
-   "theme": "majlis",
+   "theme": "dafa",
    "subdomains": [
     "care4"
    ],
