@@ -1,0 +1,4 @@
+# afnanfaeqasa.sa/app -> Afnan portal (hosted on Cloudflare). 302 on purpose: the target will move to app.afnanfaeqasa.sa later.
+RewriteEngine On
+RewriteRule ^install/?$ https://afnan-portal.afnanfaeqa.workers.dev/install [R=302,L,QSA]
+RewriteRule ^ https://afnan-portal.afnanfaeqa.workers.dev/ [R=302,L,QSA]
