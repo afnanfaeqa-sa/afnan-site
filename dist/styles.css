@@ -1046,3 +1046,20 @@ html:has(.ldr),body:has(.ldr){overflow-x:hidden;max-width:100%}
   .ldr-media img{aspect-ratio:4/3;object-position:top}
   .ldr-community img{width:96px}
 }
+
+/* app download: header pill (icon only on phones) + footer card -> /app/install */
+.app-dl{display:inline-flex;align-items:center;gap:9px;height:44px;padding-inline:6px 14px;border-radius:14px;background:#fff;border:1px solid var(--line);color:var(--navy);font:600 14px var(--body);text-decoration:none;white-space:nowrap;transition:border-color .18s,box-shadow .18s}
+.app-dl img{width:32px;height:32px;border-radius:9px;display:block}
+.app-dl:hover{border-color:var(--gold);box-shadow:0 8px 18px -12px rgba(11,58,39,.5)}
+.app-dl:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
+@media (max-width:1240px){.app-dl span{display:none}.app-dl{padding:0;width:44px;justify-content:center;border:0;background:none}.app-dl img{width:44px;height:44px;border-radius:13px;box-shadow:0 6px 14px -8px rgba(11,58,39,.6)}}
+.app-card{display:flex;align-items:center;gap:18px;margin-top:22px;padding:18px 22px;background:#fff;border:1px solid var(--line);border-radius:20px}
+.app-card img{width:64px;height:64px;border-radius:16px;flex:none;box-shadow:0 10px 20px -12px rgba(11,58,39,.6)}
+.app-card .ac-t{display:grid;gap:2px;flex:1;min-width:0}
+.app-card .ac-t b{color:var(--navy);font-family:var(--display);font-weight:600;font-size:17px}
+.app-card .ac-t small{color:var(--muted);font-size:13.5px;line-height:1.7}
+.app-card .btn{flex:none}
+.app-card .btn svg{width:18px;height:18px}
+.foot .app-card a.btn:hover{color:#fff}
+@media (max-width:620px){.app-card{flex-wrap:wrap;padding:18px}.app-card .btn{width:100%}}
+@media (max-width:480px){.head .live{display:none}.head-cta{margin-inline-start:auto}}
