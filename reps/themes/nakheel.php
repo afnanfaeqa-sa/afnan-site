@@ -173,7 +173,7 @@ echo $K['head']('nakheel', '#3f5640', $K['fonts']('family=Alexandria:wght@400;50
 
 <?php elseif ($page === 'services'): ?>
 <?= $pghero('خدماتنا', $K['lead']['services'] . ' في جميع مناطق المملكة.', [[null, 'خدماتنا']], 'meds') ?>
-<section class="sec svcs-s"><div class="wrap"><div class="svcs"><?php foreach ($sections as $s) echo str_replace('</b>', '</b><em class="cnt">' . count($s['items']) . ' ' . (count($s['items']) > 2 ? 'خدمات' : (count($s['items']) === 2 ? 'خدمتان' : 'خدمة')) . '</em>', $svcCard($s)); ?></div></div></section>
+<section class="sec svcs-s"><div class="wrap"><div class="svcs"><?php foreach ($sections as $s) echo str_replace('</b>', '</b><em class="cnt">' . (count($s['items']) > 2 ? count($s['items']) . ' خدمات' : (count($s['items']) === 2 ? 'خدمتان' : 'خدمة واحدة')) . '</em>', $svcCard($s)); ?></div></div></section>
 <?= $plans ?>
 <?= $cta ?>
 
