@@ -29,7 +29,7 @@ $v = (string) @filemtime(__DIR__ . '/bab.css');
 <body class="bab">
 <div id="progress"></div>
 <header><div class="wrap nav">
-  <a class="brand" href="#top"><img src="/img/d6/logo-w.png" width="300" height="351" alt="شعار مركز أفنان الفائقة"><span><b>مركز أفنان الفائقة</b><span>للخدمات الطبية المنزلية</span></span></a>
+  <a class="brand" href="#top"><img src="/img/mark.png" width="180" height="155" alt="شعار مركز أفنان الفائقة"><span><b>مركز أفنان الفائقة</b><span>للخدمات الطبية المنزلية</span></span></a>
   <nav aria-label="أقسام الموقع">
     <a href="#day">يوم مع أفنان</a><a href="#services">خدماتنا</a><a href="#programs">برامج الرعاية</a><a href="#faq">الأسئلة الشائعة</a>
   </nav>
@@ -227,16 +227,16 @@ $v = (string) @filemtime(__DIR__ . '/bab.css');
 
 <footer><div class="wrap">
   <div class="foot">
-    <div><img class="logo" src="/img/d6/logo-w.png" width="300" height="351" loading="lazy" alt="مركز أفنان الفائقة للخدمات الطبية">
+    <div><img class="logo" src="/img/d6/logo-w.png" width="300" height="351" loading="lazy" alt="مركز أفنان الفائقة للخدمات الطبية المنزلية">
       <p>تمريض منزلي، رعاية كبار السن، علاج طبيعي، تحاليل منزلية ورعاية الأم والمولود باشتراك من شهر حتى سنة، على مدار الساعة في جميع مناطق المملكة.</p></div>
-    <div><h3>احجز عبر واتساب</h3>
-      <a class="num" target="_blank" rel="noopener" href="<?= e($wa) ?>"><bdi dir="ltr"><?= e($shown) ?></bdi></a></div>
-    <div><h3>اتصل بنا</h3>
-      <span>على مدار الساعة، طوال الأسبوع</span><a class="num" href="<?= e($tel) ?>"><bdi dir="ltr"><?= e($shown) ?></bdi></a></div>
+    <div><h3>تواصل معنا</h3>
+      <span>على مدار الساعة، طوال الأسبوع</span>
+      <a class="num" target="_blank" rel="noopener" href="<?= e($wa) ?>">واتساب: <bdi dir="ltr"><?= e($shown) ?></bdi></a>
+      <a class="num" href="<?= e($tel) ?>">اتصال: <bdi dir="ltr"><?= e($shown) ?></bdi></a></div>
     <div><h3>محتوى الموقع</h3>
       <a href="#services">خدماتنا</a><a href="#programs">برامج الرعاية</a><a href="#faq">الأسئلة الشائعة</a><a href="#book">اطلب الرعاية</a></div>
   </div>
-  <div class="copy"><span>© مركز أفنان الفائقة للخدمات الطبية</span><span>جميع مناطق المملكة العربية السعودية · على مدار الساعة</span></div>
+  <div class="copy"><span>© <?= date('Y') ?> مركز أفنان الفائقة للخدمات الطبية المنزلية</span><span>جميع مناطق المملكة العربية السعودية · على مدار الساعة</span></div>
 </div></footer>
 
 <a class="wa-float" target="_blank" rel="noopener" aria-label="تواصل عبر واتساب" href="<?= e($wa) ?>">
