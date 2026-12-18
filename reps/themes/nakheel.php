@@ -7,14 +7,14 @@
  * a sage call-to-action with a cut-out nurse, and a white footer with a sage bar.
  * Left out on purpose: doctors' names and photos, blog, reviews, careers (nothing real to show for them here).
  * Same rules as every rep site: speaks only as «مركز أفنان الفائقة», rep's number only, rep's pixels only,
- * the WhatsApp text ends with the site code, texts come from data.json / _kit.php. Photos: reps/img/d5 (Flow).
+ * the WhatsApp text ends with the site code, texts come from data.json / _kit.php. Photos: reps/img/d5 (ChatGPT, emblem embroidered on the scrubs).
  */
 if (!isset($rep, $data, $I)) { http_response_code(404); exit; }
 require __DIR__ . '/_kit.php';
 
 $P = [
-    'hero' => [1300, 731], 'physio' => [1300, 731], 'meds' => [1300, 731],
-    'baby' => [864, 1152], 'portrait' => [864, 1152], 'court' => [864, 1152], 'grand' => [864, 1152], 'door' => [864, 1152], 'cut' => [792, 1058],
+    'hero' => [1366, 911], 'physio' => [1366, 911], 'meds' => [1366, 911],
+    'baby' => [1024, 1536], 'portrait' => [1024, 1536], 'court' => [1024, 1536], 'grand' => [1024, 1536], 'door' => [1024, 1536], 'cut' => [1024, 1536],
 ];
 $pic = function (string $n, string $alt = '', string $cls = '', bool $lazy = true, string $sizes = '(max-width:760px) 100vw, 50vw') use ($P): string {
     [$w, $h] = $P[$n]; $p = '/img/d5/' . $n;
