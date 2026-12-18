@@ -244,3 +244,7 @@ footer a.num bdi{direction:ltr;unicode-bidi:isolate}
 /* WhatsApp float: hidden over the hero, appears once the visitor scrolls past it (no overlap with the marquee) */
 .wa-float{opacity:0;visibility:hidden;transform:translateY(16px);transition:opacity .35s var(--expo),transform .35s var(--expo),visibility 0s linear .35s}
 .wa-float.show{opacity:1;visibility:visible;transform:none;transition:opacity .35s var(--expo),transform .35s var(--expo)}
+/* footer: lighter logo, smaller gap before the footer on phones */
+footer img.logo{width:96px;height:auto}
+@media (max-width:560px){footer{margin-top:64px;padding-top:56px}footer img.logo{width:78px;margin-bottom:14px}}
+@media (max-width:560px){footer{padding-bottom:104px}}
