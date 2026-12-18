@@ -241,3 +241,6 @@ footer .num{color:#fff;font-weight:700}
 @media (max-width:560px){.brand img{width:46px;height:46px;padding:6px}.foot{grid-template-columns:1fr}}
 footer a.num{direction:rtl;text-align:right}
 footer a.num bdi{direction:ltr;unicode-bidi:isolate}
+/* WhatsApp float: hidden over the hero, appears once the visitor scrolls past it (no overlap with the marquee) */
+.wa-float{opacity:0;visibility:hidden;transform:translateY(16px);transition:opacity .35s var(--expo),transform .35s var(--expo),visibility 0s linear .35s}
+.wa-float.show{opacity:1;visibility:visible;transform:none;transition:opacity .35s var(--expo),transform .35s var(--expo)}

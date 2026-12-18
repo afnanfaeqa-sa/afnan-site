@@ -359,6 +359,9 @@ function frame(){
 }
 if(reduced){mwords.forEach(function(w){w.style.opacity=1})}
 requestAnimationFrame(frame);
+var waf=document.querySelector(".wa-float"),hero=document.querySelector(".hero");
+function wchk(){if(waf)waf.classList.toggle("show",scrollY>(hero?hero.offsetTop+hero.offsetHeight-innerHeight*0.4:innerHeight*0.8))}
+addEventListener("scroll",wchk,{passive:true});addEventListener("resize",wchk);wchk();
 </script>
 <?= $track ?>
 </body>
