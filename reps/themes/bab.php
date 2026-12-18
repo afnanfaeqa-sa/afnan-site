@@ -281,6 +281,7 @@ function render(cat){
       +'<p>'+r.s[2]+'</p><span class="arr" aria-hidden="true">←</span></a>';
   }).join("");
   Array.prototype.forEach.call(tabs.children,function(b){b.setAttribute("aria-pressed",b.textContent===cat?"true":"false")});
+  if(window.__kash)__kash(rowsEl);
 }
 cats.forEach(function(c){var b=document.createElement("button");b.className="tab";b.type="button";b.textContent=c;b.onclick=function(){render(c)};tabs.appendChild(b)});
 render("كل الخدمات");
@@ -359,6 +360,25 @@ function frame(){
 }
 if(reduced){mwords.forEach(function(w){w.style.opacity=1})}
 requestAnimationFrame(frame);
+/* kashida: a tatweel before the last letter of the last word on every line of the bold headings */
+(function(){
+  var DUAL="بتثجحخسشصضطظعغفقكلمنهيىئ",AR=/[\u0621-\u064A]/,DIA=/[\u064B-\u065F\u0670]/;
+  function stretch(w){
+    var c=w.split(""),idx=[];for(var i=0;i<c.length;i++){if(AR.test(c[i]))idx.push(i)}
+    for(var k=idx.length-2;k>=0;k--){var i=idx[k];if(DUAL.indexOf(c[i])<0)continue;
+      var j=i+1;while(j<c.length&&DIA.test(c[j]))j++;
+      c.splice(j,0,"\u0640\u0640");return c.join("")}
+    return w}
+  function line(t){return t.replace(/([\u0621-\u064A\u064B-\u065F\u0670]+)([^\u0621-\u064A\u064B-\u065F\u0670]*)$/,function(m,w,tail){return stretch(w)+tail})}
+  window.__kash=function(root){
+    (root||document).querySelectorAll("h1,h2,h3").forEach(function(h){
+      if(h.dataset.k)return;h.dataset.k=1;
+      var tw=document.createTreeWalker(h,NodeFilter.SHOW_TEXT),nodes=[],n;while(n=tw.nextNode())if(n.nodeValue.trim())nodes.push(n);
+      nodes.forEach(function(t){t.nodeValue=line(t.nodeValue.replace(/\s+$/,""))+(t.nodeValue.match(/\s+$/)||[""])[0]});
+    });
+  };
+  __kash();
+})();
 var waf=document.querySelector(".wa-float"),hero=document.querySelector(".hero");
 function wchk(){if(waf)waf.classList.toggle("show",scrollY>(hero?hero.offsetTop+hero.offsetHeight-innerHeight*0.4:innerHeight*0.8))}
 addEventListener("scroll",wchk,{passive:true});addEventListener("resize",wchk);wchk();
