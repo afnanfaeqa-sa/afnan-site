@@ -143,7 +143,7 @@
    "code": "CARE10",
    "name": "مركز أفنان الفائقة",
    "slug": "care10",
-   "theme": "app",
+   "theme": "bab10",
    "subdomains": [
     "care10"
    ],
