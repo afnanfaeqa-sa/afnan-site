@@ -1,13 +1,12 @@
 {
  "reps": [
   {
-   "code": "CARE",
+   "code": "CARE14",
    "name": "مركز أفنان الفائقة",
    "slug": "mahmoud",
-   "subdomains": [
-    "care"
-   ],
+   "subdomains": ["care14", "care"],
    "phone": "966555891227",
+   "theme": "afaq",
    "meta_pixel": "",
    "tiktok_pixel": "",
    "snap_pixel": "",
