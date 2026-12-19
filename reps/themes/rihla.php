@@ -37,7 +37,7 @@ $v = (string) @filemtime(__DIR__ . '/rihla.css');
       <a href="#contact">تواصل</a>
     </nav>
     <div class="hact">
-      <a class="call num" href="<?= e($tel) ?>"><span class="dot"></span><bdi dir="ltr"><?= e($shown) ?></bdi></a>
+      <img class="vision" src="/img/vision-white.png" alt="رؤية السعودية 2030"><a class="call num" href="<?= e($tel) ?>"><span class="dot"></span><bdi dir="ltr"><?= e($shown) ?></bdi></a>
       <a class="cta" href="#book">اطلب الرعاية</a>
     </div>
   </div>
@@ -194,7 +194,7 @@ $v = (string) @filemtime(__DIR__ . '/rihla.css');
           <input type="text" id="fName" placeholder="اسمك الكريم" autocomplete="name">
         </div>
       </div>
-      <div class="panel summary reveal d1">
+      <img class="vis-f" src="/img/vision-white.png" alt="رؤية السعودية 2030"><div class="panel summary reveal d1">
         <h3>ملخص طلبك</h3>
         <p class="hint">راجع التفاصيل ثم أرسلها عبر واتساب.</p>
         <div class="sum-row"><span>الخدمة</span><b id="sService">—</b></div>

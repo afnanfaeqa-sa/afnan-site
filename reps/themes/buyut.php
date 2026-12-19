@@ -34,7 +34,7 @@ $v = (string) @filemtime(__DIR__ . '/buyut.css');
   <nav aria-label="أقسام الموقع">
     <a href="#regions">بيوت المملكة</a><a href="#services">سجل الخدمات</a><a href="#promises">وعودنا السبعة</a><a href="#faq">الأسئلة</a><a href="#contact">التواصل</a>
   </nav>
-  <a class="btn btn-green" href="#book">اطلب الرعاية</a>
+  <img class="vision-mini" src="/img/vision-white.png" alt="رؤية السعودية 2030"><a class="btn btn-green" href="#book">اطلب الرعاية</a>
 </div><div class="sadu" aria-hidden="true"></div></header>
 
 <div class="hero" id="top"><div class="wrap">
@@ -134,7 +134,7 @@ $v = (string) @filemtime(__DIR__ . '/buyut.css');
 </div></section>
 
 <section class="vision"><div class="wrap vision-grid">
-  <div>
+  <img src="/img/vision-white.png" alt="شعار رؤية السعودية 2030" data-reveal><div>
     <h2 data-reveal>إنسانُنا أولًا.. في بيته أولًا</h2>
     <p data-reveal style="--d:.1s">مستهدفات رؤية المملكة 2030 في تحوّل القطاع الصحي وجودة الحياة تقرّب الرعاية من الإنسان. شغلنا كل يوم ترجمة عملية لها: متابعة وقائية في البيت، وتعافٍ بين الأهل، وخدمة تصل جميع مناطق المملكة.</p>
   </div>
@@ -183,6 +183,7 @@ $v = (string) @filemtime(__DIR__ . '/buyut.css');
     <div>
       <a class="brand" href="#top"><img src="/img/d7h/logo.png" alt="شعار مركز أفنان الفائقة"><span><b>مركز أفنان الفائقة</b><small>CARE 7 · 24/7</small></span></a>
       <p>تمريض منزلي، رعاية كبار السن، علاج طبيعي، تحاليل منزلية ورعاية الأم والمولود باشتراك من شهر حتى سنة، على مدار الساعة في جميع مناطق المملكة.</p>
+      <img src="/img/vision-white.png" alt="رؤية السعودية 2030" style="width:130px;margin-top:22px">
     </div>
     <div><h4>تواصل معنا</h4>
       <a target="_blank" rel="noopener" href="<?= e($wa) ?>">واتساب: <bdi dir="ltr"><?= e($shown) ?></bdi></a>

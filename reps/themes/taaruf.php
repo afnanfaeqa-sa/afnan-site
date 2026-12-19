@@ -26,7 +26,7 @@ $v = (string) @filemtime(__DIR__ . '/taaruf.css');
 <header id="hdr"><div class="bar">
   <a class="brand" href="#top" aria-label="أفنان الفائقة — الرئيسية"><img src="/img/d13/logo.png" alt="شعار مركز أفنان الفائقة للخدمات الطبية"><span><b>أفنان الفائقة</b><small>للخدمات الطبية المنزلية</small></span></a>
   <nav aria-label="أقسام الموقع"><a href="#about">من نحن</a><a href="#services">الخدمات</a><a href="#plans">الاشتراكات</a><a href="#cover">التغطية</a><a href="#faq">الأسئلة</a></nav>
-  <div class="h-cta"><a class="btn btn-g" href="#book">احجزوا الرعاية</a></div>
+  <div class="h-cta"><img class="vis" src="/img/vision.png" alt="رؤية السعودية 2030"><a class="btn btn-g" href="#book">احجزوا الرعاية</a></div>
 </div></header>
 
 <section class="hero" id="top"><div class="wrap hero-in">
@@ -178,7 +178,7 @@ $v = (string) @filemtime(__DIR__ . '/taaruf.css');
 <footer><div class="wrap">
   <div class="ecg-wrap"><svg class="ecg" viewBox="0 0 1040 52" preserveAspectRatio="none" aria-hidden="true"><path class="base" d="M0 26h150l12-12 14 24 10-12h130l14-22 16 44 12-22h160l12-12 14 24 10-12h130l14-22 16 44 12-22h170"/><path class="live" d="M0 26h150l12-12 14 24 10-12h130l14-22 16 44 12-22h160l12-12 14 24 10-12h130l14-22 16 44 12-22h170"/></svg></div>
   <div class="foot">
-    <div><div class="logos"><img class="l" src="/img/d13/logo-w.png" alt="مركز أفنان الفائقة للخدمات الطبية"></div>
+    <div><div class="logos"><img class="l" src="/img/d13/logo-w.png" alt="مركز أفنان الفائقة للخدمات الطبية"><img class="v" src="/img/vision-white.png" alt="رؤية السعودية 2030"></div>
     <p>مركز أفنان الفائقة للخدمات الطبية — منشأة مرخّصة من وزارة الصحة. رعاية طبية وتمريضية منزلية في جميع مناطق المملكة، على مدار الساعة.</p></div>
     <div class="col"><h4>الموقع</h4><a href="#about">من نحن</a><a href="#exp">مجالات خبرتنا</a><a href="#services">الخدمات</a><a href="#plans">الاشتراكات</a></div>
     <div class="col"><h4>سريع</h4><a href="#cover">التغطية</a><a href="#faq">الأسئلة الشائعة</a><a href="#book">احجزوا الرعاية</a></div>

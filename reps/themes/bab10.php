@@ -49,7 +49,7 @@ $v = (string) @filemtime(__DIR__ . '/bab10.css');
   <div class="hero">
     <div class="wrap hero-grid">
       <div>
-        <span class="greet">منشأة مرخّصة من وزارة الصحة</span>
+        <span class="greet"><img src="/img/vision.png" alt="رؤية السعودية 2030">منشأة مرخّصة من وزارة الصحة</span>
         <h1 style="margin-top:18px">العناية توصـــل<br><span class="g">لين باب البيـــت</span></h1>
         <p class="hero-sub" style="margin-top:16px">تمريض ورعاية طبية منزلية من <b>مركز أفنان الفائقة</b> — فريق ثابت يعرف أهلك بالاسم، ويتابع حالتهم أولًا بأول، في جميع مناطق المملكة وعلى مدار الساعة.</p>
         <form class="searchbar" id="searchForm" style="margin-top:22px" role="search">
@@ -305,7 +305,7 @@ $v = (string) @filemtime(__DIR__ . '/bab10.css');
       </div>
     </div>
     <div class="f-vision" style="margin-top:30px">
-      <p>رعاية منزلية تليق بمستهدفات رؤية السعودية 2030 في جودة الحياة وصحة الإنسان.</p>
+      <img src="/img/vision-white.png" alt="رؤية السعودية 2030"><p>رعاية منزلية تليق بمستهدفات رؤية السعودية 2030 في جودة الحياة وصحة الإنسان.</p>
     </div>
     <div class="f-bottom">
       <span>© <?= date('Y') ?> مركز أفنان الفائقة للخدمات الطبية المنزلية</span>

@@ -229,7 +229,7 @@ echo $K['head']('nakheel', '#3f5640', $K['fonts']('family=Alexandria:wght@400;50
 
 <footer class="ftr"><div class="wrap ftr-g">
   <div class="f-about"><a class="brand" href="<?= e($u('/')) ?>"><img src="/img/mark.png" alt="" width="46" height="40" loading="lazy"><span><b><?= e(BRAND) ?></b><small>للخدمات الطبية المنزلية</small></span></a>
-    <p><?= e($K['tagline']) ?> بكوادر مرخّصة وفريق ثابت يتابع الحالة.</p><?= $K['pay'] ?></div>
+    <p><?= e($K['tagline']) ?> بكوادر مرخّصة وفريق ثابت يتابع الحالة.</p><?= $K['pay'] ?><img src="/img/vision.png" alt="رؤية السعودية 2030" width="140" height="94" loading="lazy" style="display:block;width:140px;height:auto;margin-top:16px"></div>
   <div class="f-links"><h4>محتوى الموقع</h4><ul><?php foreach ($nav as [$h, $t]): ?><li><a href="<?= e($u($h)) ?>"><?= e($t) ?></a></li><?php endforeach; ?><?php foreach ($sections as $s): ?><li><a href="<?= e($u('/services/' . $s['slug'])) ?>"><?= e($s['name']) ?></a></li><?php endforeach; ?></ul></div>
   <div class="f-ctc"><h4>اتصل بنا</h4><ul>
     <li><?= $I['pin'] ?><span>جميع مناطق المملكة، والمقر الرئيسي في الرياض</span></li>

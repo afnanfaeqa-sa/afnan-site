@@ -33,6 +33,7 @@ $v = (string) @filemtime(__DIR__ . '/bab.css');
   <nav aria-label="أقسام الموقع">
     <a href="#day">يوم مع أفنان</a><a href="#services">خدماتنا</a><a href="#programs">برامج الرعاية</a><a href="#faq">الأسئلة الشائعة</a>
   </nav>
+  <img class="vision-mini" src="/img/vision-white.png" alt="رؤية السعودية 2030">
   <a class="btn btn-green" href="#book">اطلب الرعاية</a>
 </div></header>
 
@@ -194,6 +195,7 @@ $v = (string) @filemtime(__DIR__ . '/bab.css');
     <div><span class="eyebrow" data-reveal>رعاية منزلية بطموح رؤية المملكة 2030</span>
     <h2 data-reveal>جودة الحياة تبدأ من البيت</h2>
     <p class="lead" data-reveal style="margin-top:16px">فنقدّم رعاية متكاملة لأهلنا في راحة بيوتهم، في جميع مناطق المملكة، بما يتماشى مع مستهدفات رؤية المملكة 2030.</p></div>
+    <div class="vlogo" data-reveal><img src="/img/vision-white.png" alt="رؤية السعودية 2030"></div>
   </div>
   <div class="vlist">
     <div class="vitem" data-reveal><span class="n">01</span><h3>رعاية أقرب إلى المنزل</h3><p>برنامج تحوّل القطاع الصحي يقرّب الرعاية من بيت المريض، وهذا شغلنا كل يوم.</p></div>
@@ -228,7 +230,8 @@ $v = (string) @filemtime(__DIR__ . '/bab.css');
 <footer><div class="wrap">
   <div class="foot">
     <div><img class="logo" src="/img/d6/logo-w.png" width="300" height="351" loading="lazy" alt="مركز أفنان الفائقة للخدمات الطبية المنزلية">
-      <p>تمريض منزلي، رعاية كبار السن، علاج طبيعي، تحاليل منزلية ورعاية الأم والمولود باشتراك من شهر حتى سنة، على مدار الساعة في جميع مناطق المملكة.</p></div>
+      <p>تمريض منزلي، رعاية كبار السن، علاج طبيعي، تحاليل منزلية ورعاية الأم والمولود باشتراك من شهر حتى سنة، على مدار الساعة في جميع مناطق المملكة.</p>
+      <img src="/img/vision-white.png" alt="رؤية السعودية 2030" style="width:130px;margin-top:18px"></div>
     <div><h3>تواصل معنا</h3>
       <span>على مدار الساعة، طوال الأسبوع</span>
       <a class="num" target="_blank" rel="noopener" href="<?= e($wa) ?>">واتساب: <bdi dir="ltr"><?= e($shown) ?></bdi></a>

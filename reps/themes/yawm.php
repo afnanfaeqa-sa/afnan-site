@@ -40,7 +40,7 @@ $v = (string) @filemtime(__DIR__ . '/yawm.css');
       <a href="#day">يومكم معنا</a><a href="#services">الخدمات</a><a href="#team">الفريق</a><a href="#coverage">التغطية</a><a href="#faq">الأسئلة</a>
     </nav>
     <div class="hact">
-      <a class="cta" href="#book">اطلب الرعاية</a>
+      <img class="vision" src="/img/vision.png" alt="رؤية السعودية 2030"><a class="cta" href="#book">اطلب الرعاية</a>
     </div>
   </div>
 </header>
@@ -235,7 +235,7 @@ $v = (string) @filemtime(__DIR__ . '/yawm.css');
     <div class="f-grid">
       <div class="f-brand">
         <img class="logo-w" src="/img/d12/logo-w.png" alt="شعار مركز أفنان الفائقة للخدمات الطبية">
-        <p>مركز أفنان الفائقة للخدمات الطبية — منشأة مرخّصة من وزارة الصحة. رعاية طبية وتمريضية منزلية في جميع مناطق المملكة، على مدار الساعة.</p>
+        <p>مركز أفنان الفائقة للخدمات الطبية — منشأة مرخّصة من وزارة الصحة. رعاية طبية وتمريضية منزلية في جميع مناطق المملكة، على مدار الساعة.</p><img class="vision-w" src="/img/vision-white.png" alt="رؤية السعودية 2030">
       </div>
       <div class="f-nums">
         <h4>تواصل معنا</h4>

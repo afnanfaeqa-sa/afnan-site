@@ -231,7 +231,6 @@ footer a:hover{color:#fff;transform:translateX(-5px)}
 }
 
 /* rep-site adaptation */
-.vision-top{grid-template-columns:1fr}
 .phone-big a{color:inherit;text-decoration:none}
 #plan-form select+label{display:block}
 .brand img{width:54px;height:54px;padding:7px;background:#fff;border-radius:50%;box-shadow:0 6px 18px -8px rgba(0,0,0,.5)}

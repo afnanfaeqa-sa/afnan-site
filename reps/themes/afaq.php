@@ -26,7 +26,7 @@ $v = (string) @filemtime(__DIR__ . '/afaq.css');
 <header><div class="wrap nav">
  <a class="brand" href="#top"><img src="/img/d14/logo.png" alt="شعار مركز أفنان الفائقة"><span><b>أفنان الفائقة</b><span>للخدمات الطبية المنزلية</span></span></a>
  <nav class="links"><a class="on" href="#top">الرئيسية</a><a href="#about">من نحن</a><a href="#services">الخدمات</a><a href="#areas">التغطية</a><a href="#faq">الأسئلة</a><a href="#contact">تواصل معنا</a></nav>
- <a class="btn" href="#book">اطلب الرعاية <span class="arr">←</span></a>
+ <img class="vision" src="/img/vision.png" alt="رؤية السعودية 2030"><a class="btn" href="#book">اطلب الرعاية <span class="arr">←</span></a>
 </div></header>
 <main id="top">
 <section class="hero"><div class="wrap hero-grid">
@@ -137,7 +137,7 @@ $v = (string) @filemtime(__DIR__ . '/afaq.css');
 
 <footer><div class="wrap">
  <div class="foot">
-  <div><img class="lg" src="/img/d14/logo-w.png" alt="مركز أفنان الفائقة للخدمات الطبية"><p style="font-size:14.5px;max-width:320px;margin-top:14px">منشأة مرخّصة من وزارة الصحة. رعاية طبية وتمريضية متكاملة داخل البيت، في 13 منطقة بالمملكة، على مدار الساعة.</p></div>
+  <div><img class="lg" src="/img/d14/logo-w.png" alt="مركز أفنان الفائقة للخدمات الطبية"><p style="font-size:14.5px;max-width:320px;margin-top:14px">منشأة مرخّصة من وزارة الصحة. رعاية طبية وتمريضية متكاملة داخل البيت، في 13 منطقة بالمملكة، على مدار الساعة.</p><img class="vs" src="/img/vision-white.png" alt="رؤية السعودية 2030"></div>
   <div><h4>خدماتنا</h4><ul><li><a href="#services">الطبيب المنزلي</a></li><li><a href="#services">التمريض المنزلي والمقيم</a></li><li><a href="#services">رعاية كبار السن</a></li><li><a href="#services">الأم والمولود</a></li><li><a href="#services">العلاج الطبيعي والتأهيل</a></li><li><a href="#services">التحاليل والأشعة</a></li></ul></div>
   <div><h4>روابط سريعة</h4><ul><li><a href="#about">من نحن</a></li><li><a href="#areas">مناطق التغطية</a></li><li><a href="#book">اطلب الرعاية</a></li><li><a href="#faq">الأسئلة الشائعة</a></li></ul></div>
   <div><h4>تواصل</h4><ul><li>واتساب: <a class="num" href="<?= e($wa) ?>" target="_blank" rel="noopener"><bdi dir="ltr"><?= e($shown) ?></bdi></a></li><li>اتصال: <a class="num" href="<?= e($tel) ?>"><bdi dir="ltr"><?= e($shown) ?></bdi></a></li><li>على مدار الساعة، في جميع مناطق المملكة</li></ul></div>
