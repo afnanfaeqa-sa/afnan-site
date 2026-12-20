@@ -514,6 +514,10 @@ var io=new IntersectionObserver(function(es){
 document.querySelectorAll(".rv,.thread .msg,#statsWrap").forEach(function(el){io.observe(el)});
 setTimeout(function(){document.querySelectorAll(".rv:not(.in),.thread .msg:not(.in)").forEach(function(el){el.classList.add("in")})},2600);
 </script>
+<script src="/js/gsap.min.js" defer></script>
+<script src="/js/ScrollTrigger.min.js" defer></script>
+<script src="/js/afnan-motion.js?v=<?= @filemtime(__DIR__ . '/../js/afnan-motion.js') ?>" defer></script>
+<script>document.addEventListener("DOMContentLoaded",function(){var A=window.AfnanMotion;if(A&&A.ok)A.auto({"cards": ".float-card", "skipImgs": ".msg img"})});</script>
 <?= $track ?>
 </body>
 </html>

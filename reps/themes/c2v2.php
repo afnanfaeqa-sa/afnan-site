@@ -351,6 +351,10 @@ renderCats();renderServices();renderAreas();update();
 var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add("in");io.unobserve(e.target)}})},{threshold:.12});
 document.querySelectorAll(".reveal").forEach(function(el){io.observe(el)});
 </script>
+<script src="/js/gsap.min.js" defer></script>
+<script src="/js/ScrollTrigger.min.js" defer></script>
+<script src="/js/afnan-motion.js?v=<?= @filemtime(__DIR__ . '/../js/afnan-motion.js') ?>" defer></script>
+<script>document.addEventListener("DOMContentLoaded",function(){var A=window.AfnanMotion;if(A&&A.ok)A.auto({"cards": ".svc, .step"})});</script>
 <?= $track ?>
 </body>
 </html>

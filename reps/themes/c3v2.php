@@ -381,6 +381,10 @@ $("form").addEventListener("submit",function(e){
  if(!reduce)setInterval(function(){$("bpm").textContent=70+Math.round(Math.random()*5)},2400);
 })();
 </script>
+<script src="/js/gsap.min.js" defer></script>
+<script src="/js/ScrollTrigger.min.js" defer></script>
+<script src="/js/afnan-motion.js?v=<?= @filemtime(__DIR__ . '/../js/afnan-motion.js') ?>" defer></script>
+<script>document.addEventListener("DOMContentLoaded",function(){var A=window.AfnanMotion;if(A&&A.ok)A.auto({"cards": ".svc, .step, .repcard"})});</script>
 <?= $track ?>
 </body>
 </html>

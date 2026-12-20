@@ -386,6 +386,10 @@ var waf=document.querySelector(".wa-float"),hero=document.querySelector(".hero")
 function wchk(){if(waf)waf.classList.toggle("show",scrollY>(hero?hero.offsetTop+hero.offsetHeight-innerHeight*0.4:innerHeight*0.8))}
 addEventListener("scroll",wchk,{passive:true});addEventListener("resize",wchk);wchk();
 </script>
+<script src="/js/gsap.min.js" defer></script>
+<script src="/js/ScrollTrigger.min.js" defer></script>
+<script src="/js/afnan-motion.js?v=<?= @filemtime(__DIR__ . '/../js/afnan-motion.js') ?>" defer></script>
+<script>document.addEventListener("DOMContentLoaded",function(){var A=window.AfnanMotion;if(A&&A.ok)A.auto({"cards": ".plan, .prog, .step"})});</script>
 <?= $track ?>
 </body>
 </html>

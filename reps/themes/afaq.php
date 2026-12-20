@@ -256,6 +256,10 @@ if(!reduced&&window.matchMedia("(pointer:fine)").matches){
 }
 window.addEventListener("scroll",function(){$("fab").classList.toggle("show",window.scrollY>560)},{passive:true});
 </script>
+<script src="/js/gsap.min.js" defer></script>
+<script src="/js/ScrollTrigger.min.js" defer></script>
+<script src="/js/afnan-motion.js?v=<?= @filemtime(__DIR__ . '/../js/afnan-motion.js') ?>" defer></script>
+<script>document.addEventListener("DOMContentLoaded",function(){var A=window.AfnanMotion;if(A&&A.ok)A.auto({"cards": ".fcard, .scard, .witem"})});</script>
 <?= $track ?>
 </body>
 </html>

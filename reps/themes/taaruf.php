@@ -346,6 +346,10 @@ var io=new IntersectionObserver(function(es){
 },{threshold:.12});
 each(document.querySelectorAll(".rv,#faces"),function(el){io.observe(el)});
 </script>
+<script src="/js/gsap.min.js" defer></script>
+<script src="/js/ScrollTrigger.min.js" defer></script>
+<script src="/js/afnan-motion.js?v=<?= @filemtime(__DIR__ . '/../js/afnan-motion.js') ?>" defer></script>
+<script>document.addEventListener("DOMContentLoaded",function(){var A=window.AfnanMotion;if(A&&A.ok)A.auto({"cards": ".ecard, .plan, .step"})});</script>
 <?= $track ?>
 </body>
 </html>

@@ -353,3 +353,6 @@ body.nk{font-family:'Alexandria',Tahoma,sans-serif;background:var(--bg);color:va
   .ftr-g{grid-template-columns:1fr;gap:32px;padding-block:48px 32px}
   .band{border-radius:24px}.cta{border-radius:24px}
 }
+
+/* the vertical side tab sat on top of the headline on phones; the round WhatsApp button covers it there */
+@media(max-width:860px){.side-tab{display:none}}

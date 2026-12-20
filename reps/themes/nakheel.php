@@ -239,6 +239,10 @@ echo $K['head']('nakheel', '#3f5640', $K['fonts']('family=Alexandria:wght@400;50
   </ul></div>
 </div><div class="ftr-b"><div class="wrap"><span>جميع الحقوق محفوظة © <?= date('Y') ?> <?= e(BRAND) ?> للخدمات الطبية المنزلية</span></div></div></footer>
 
+<script src="/js/gsap.min.js" defer></script>
+<script src="/js/ScrollTrigger.min.js" defer></script>
+<script src="/js/afnan-motion.js?v=<?= @filemtime(__DIR__ . '/../js/afnan-motion.js') ?>" defer></script>
+<script>document.addEventListener("DOMContentLoaded",function(){var A=window.AfnanMotion;if(A&&A.ok)A.auto({"cards": ".plan"})});</script>
 <?= $K['tail'] ?>
 <script>(function(){var d=document,PHONE=<?= json_encode((string) $rep['phone']) ?>,CODE=<?= json_encode((string) $rep['code']) ?>,BASE=<?= json_encode($waBase, JSON_UNESCAPED_UNICODE) ?>;
 var h=d.querySelector('.hdr');var sc=function(){h&&h.classList.toggle('scrolled',scrollY>40)};addEventListener('scroll',sc,{passive:true});sc();

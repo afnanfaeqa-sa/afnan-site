@@ -555,6 +555,10 @@ if(!reduced&&matchMedia("(hover:hover) and (pointer:fine)").matches){
   visual.addEventListener("pointerleave",function(){heroImg.style.transform="scale(1.06)"});
 }
 </script>
+<script src="/js/gsap.min.js" defer></script>
+<script src="/js/ScrollTrigger.min.js" defer></script>
+<script src="/js/afnan-motion.js?v=<?= @filemtime(__DIR__ . '/../js/afnan-motion.js') ?>" defer></script>
+<script>document.addEventListener("DOMContentLoaded",function(){var A=window.AfnanMotion;if(A&&A.ok)A.auto({"cards": ".card, .step"})});</script>
 <?= $track ?>
 </body>
 </html>
