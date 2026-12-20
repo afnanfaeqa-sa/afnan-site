@@ -239,6 +239,33 @@ footer a:hover{color:#3ee08a}
  footer{padding-bottom:40px}
 }
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.reveal{opacity:1;transform:none}html{scroll-behavior:auto}}
+
+
+/* mobile spacing fixes */
+@media(max-width:759px){
+ .hero-cta{flex-direction:column;align-items:stretch;gap:12px}
+ .hero-cta .btn{width:100%;align-self:stretch}
+ .hero-phone{align-items:center;text-align:center;margin-top:4px}
+ .r-card h3{flex-direction:column;align-items:flex-start;gap:8px;line-height:1.5}
+ .check li{padding:12px 12px;gap:10px;line-height:1.7}
+ .check li{display:grid;grid-template-columns:24px 1fr;column-gap:10px;row-gap:2px}
+ .check li .ok{grid-row:1 / span 2;margin-top:2px}
+ .check li time{grid-column:2;grid-row:1;margin:0;font-size:.76rem;color:#9fb2d8}
+ .check li > span:not(.ok){grid-column:2;grid-row:2}
+ .banner .over{background:linear-gradient(0deg,rgba(1,18,60,.94) 0%,rgba(1,18,60,.78) 55%,rgba(1,18,60,.35) 100%);justify-content:flex-end}
+ .banner img{height:clamp(420px,120vw,520px)}
+ .sec-head h2{line-height:1.5}
+}
+/* motion layer */
+.btn{transition:box-shadow .25s,background-color .25s,color .25s}
+.btn-g:hover{transform:none;box-shadow:0 16px 34px rgba(2,142,64,.38)}
+.am-w{display:inline-block;overflow:hidden;vertical-align:top;padding:.18em 0 .28em;margin:-.18em 0 -.28em}
+.am-wi{display:inline-block;will-change:transform}
+.am-progress{position:fixed;top:0;right:0;left:0;height:3px;background:linear-gradient(90deg,var(--green),var(--green2));transform:scaleX(0);transform-origin:right center;z-index:999;pointer-events:none}
+.am-tilt{transform-style:preserve-3d;background-image:radial-gradient(circle at var(--mx,50%) var(--my,50%),rgba(2,142,64,.10),transparent 50%)}
+.f-wa{display:inline-flex;align-items:center;gap:8px}
+.f-wa .wa-ic{width:18px;height:18px;color:#3ee08a}
+.hero-photo img{will-change:transform}
 </style>
 <?= $px ?>
 </head>
@@ -441,7 +468,7 @@ footer a:hover{color:#3ee08a}
     <h4>تواصل مع مندوبك</h4>
     <a class="f-phone num" href="<?= e($tel) ?>"><?= e($shown) ?></a>
     <div class="f-links">
-     <a id="footWa" target="_blank" rel="noopener">واتساب — رد على مدار الساعة</a>
+     <a id="footWa" class="f-wa" target="_blank" rel="noopener"><svg class="wa-ic" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2c-1.5 0-3-.4-4.3-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2zm4.6-6.1c-.3-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4 0-.5.2-.7l.5-.6c.1-.2.1-.4 0-.5l-.8-1.9c-.2-.5-.4-.4-.6-.4h-.5c-.2 0-.5.1-.7.3-.9.9-1.1 2.2-.2 3.9a11.4 11.4 0 0 0 4.5 4c1.7.8 2 .9 2.7.7.4-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.1-1.2 0-.1-.2-.2-.5-.3z"/></svg> واتساب — رد على مدار الساعة</a>
     </div>
    </div>
   </div>
@@ -454,7 +481,7 @@ footer a:hover{color:#3ee08a}
 
 <div class="sticky">
  <a class="btn btn-o" href="<?= e($tel) ?>">اتصال</a>
- <a class="btn btn-g" id="stickyWa" target="_blank" rel="noopener">احجز واتساب</a>
+ <a class="btn btn-g" id="stickyWa" target="_blank" rel="noopener"><svg class="wa-ic" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2c-1.5 0-3-.4-4.3-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2zm4.6-6.1c-.3-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4 0-.5.2-.7l.5-.6c.1-.2.1-.4 0-.5l-.8-1.9c-.2-.5-.4-.4-.6-.4h-.5c-.2 0-.5.1-.7.3-.9.9-1.1 2.2-.2 3.9a11.4 11.4 0 0 0 4.5 4c1.7.8 2 .9 2.7.7.4-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.1-1.2 0-.1-.2-.2-.5-.3z"/></svg> احجز واتساب</a>
 </div>
 <div class="toast" id="toast"></div>
 
@@ -589,6 +616,7 @@ $("form").addEventListener("submit",function(e){
 
 /* motion */
 var reduced=window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+window.__fallbackMotion=function(){
 var io=new IntersectionObserver(function(es){es.forEach(function(en){if(en.isIntersecting){en.target.classList.add("in");io.unobserve(en.target)}})},{threshold:.12});
 document.querySelectorAll(".reveal").forEach(function(el){io.observe(el)});
 document.querySelectorAll(".count").forEach(function(el){
@@ -597,7 +625,13 @@ document.querySelectorAll(".count").forEach(function(el){
  function step(t){if(!t0)t0=t;var p=Math.min((t-t0)/1300,1);el.textContent=Math.round(n*(1-Math.pow(1-p,3)));if(p<1)requestAnimationFrame(step)}
  requestAnimationFrame(step);
 });
+};
+document.addEventListener("DOMContentLoaded",function(){if(!(window.AfnanMotion&&AfnanMotion.ok))__fallbackMotion()});
 </script>
+<script src="/js/gsap.min.js" defer></script>
+<script src="/js/ScrollTrigger.min.js" defer></script>
+<script src="/js/afnan-motion.js?v=<?= @filemtime(__DIR__ . '/../js/afnan-motion.js') ?>" defer></script>
+<script src="/js/m-c1v2.js?v=<?= @filemtime(__DIR__ . '/../js/m-c1v2.js') ?>" defer></script>
 <?= $track ?>
 </body>
 </html>
