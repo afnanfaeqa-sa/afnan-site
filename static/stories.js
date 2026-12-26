@@ -2,7 +2,7 @@
 (function(){
   const row=document.getElementById("stories"); if(!row) return;
   const S=[
-    {label:"رئيس المجلس",cover:"chairman",frames:[
+    {label:"رئيس المجلس",cover:"chairman",thumb:"chairman.webp",frames:[
       ["chairman-poster","","","","",{fit:"contain",dur:12000}]]},
     {label:"رؤية 2030",cover:"vision-cover",frames:[
       ["vision-story-1","","","","",{fit:"contain",dur:9000}],
@@ -25,9 +25,11 @@
     {label:"للشركات",cover:"partners",frames:[
       ["partners","شريككم بعد خروج المريض","للمستشفيات والعيادات وشركات التأمين","تعرّف أكثر","#partners"]]}
   ];
+  /* tall photos: which part stays in view on narrow phones, so no face is cut */
+  const POS={"home-nursing":"14%","physio":"22%","lab-tests":"24%","mother-baby":"38%","elderly-care":"16%","diabetes":"38%","wound-care":"25%","stroke-rehab":"32%","partners":"36%"};
   const DUR=5000, reduce=matchMedia("(prefers-reduced-motion: reduce)").matches;
   let seen=new Set(); try{seen=new Set(JSON.parse(sessionStorage.getItem("afnanSeen")||"[]"))}catch(_){}
-  row.innerHTML=S.map((s,i)=>`<button type="button" class="ring${seen.has(i)?" seen":""}" data-s="${i}"><span class="ring-img"><img src="img/${s.cover}.jpg" alt="" width="64" height="64"></span><span class="ring-l">${s.label}</span></button>`).join("");
+  row.innerHTML=S.map((s,i)=>`<button type="button" class="ring${seen.has(i)?" seen":""}" data-s="${i}"><span class="ring-img"><img src="img/${s.thumb||s.cover+"-480.webp"}" alt="" width="64" height="64"></span><span class="ring-l">${s.label}</span></button>`).join("");
 
   document.body.insertAdjacentHTML("beforeend",`<div class="story" id="story" hidden role="dialog" aria-modal="true" aria-label="قصص أفنان">
     <div class="story-bars" id="stBars"></div>
@@ -42,7 +44,7 @@
   function render(){
     const s=S[si],f=s.frames[fi];
     bars.innerHTML=s.frames.map((_,k)=>`<span><i style="transform:scaleX(${k<fi?1:0})"></i></span>`).join("");
-    img.src=`img/${f[0]}.jpg`;img.alt=f[1]||s.label;const o=f[5]||{};img.classList.toggle("fit-contain",o.fit==="contain");frameDur=o.dur||DUR;
+    img.src=`img/${/^(vision|chairman)/.test(f[0])?f[0]:"story-"+f[0]}.webp`;img.alt=f[1]||s.label;const o=f[5]||{};img.style.objectPosition=POS[f[0]]?POS[f[0]]+" center":"";img.classList.toggle("fit-contain",o.fit==="contain");frameDur=o.dur||DUR;
     img.classList.remove("in");void img.offsetWidth;img.classList.add("in");
     document.getElementById("stLabel").textContent=s.label;
     document.getElementById("stT").textContent=f[1];document.getElementById("stS").textContent=f[2];

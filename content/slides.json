@@ -10,7 +10,8 @@
       "text": "ممرضون وممرضات يقيمون مع المريض في بيته، باشتراك من شهر حتى سنة، في جميع مناطق المملكة.",
       "button_text": "اطلب الرعاية الآن",
       "button2_text": "تصفّح الخدمات",
-      "button2_link": "#services"
+      "button2_link": "#services",
+      "image_desktop": "img/hero-elderly.jpg"
     },
     {
       "image": "img/physio.jpg",
@@ -22,7 +23,8 @@
       "text": "برامج تأهيل بعد العمليات والإصابات، بخطة واضحة ومتابعة لتقدّمك.",
       "button_text": "احجز جلسة",
       "button2_text": "برنامج التأهيل الحركي",
-      "button2_link": "#programs"
+      "button2_link": "#programs",
+      "image_desktop": "img/hero-physio.jpg"
     },
     {
       "image": "img/lab-tests.jpg",
@@ -34,7 +36,8 @@
       "text": "نسحب العينة في المنزل، ونوصلها للمختبر، وتستلم نتائجك بسهولة.",
       "button_text": "اطلب سحب عينة",
       "button2_text": "الأسئلة الشائعة",
-      "button2_link": "#faq"
+      "button2_link": "#faq",
+      "image_desktop": "img/hero-lab.jpg"
     }
   ]
 }

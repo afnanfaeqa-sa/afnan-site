@@ -111,7 +111,7 @@
     <div><a class="btn btn-navy" href="#services">تعرّف على خدماتنا</a></div>
   </div>
   <div class="photo rv">
-    <img src="img/team.jpg" alt="صورة توضيحية لكوادر صحية بزي أفنان الفائقة" width="1600" height="900" loading="lazy">
+    <img src="img/team.jpg" alt="صورة توضيحية لكوادر صحية بزي أفنان الفائقة" width="1536" height="1024" loading="lazy">
     <div class="photo-badge"><img src="img/mark.png" alt="" width="44" height="38"><div><b>رعايتهم في راحة بيتهم</b><small>مركز أفنان الفائقة</small></div></div>
   </div>
 </div></section>
@@ -128,7 +128,7 @@
 </div></section>
 
 <section class="sec" id="quality"><div class="wrap split">
-  <div class="photo rv"><img src="img/sterile-kit.jpg" alt="تجهيز أدوات طبية معقّمة قبل بدء الرعاية" width="1600" height="900" loading="lazy"></div>
+  <div class="photo rv"><img src="img/sterile-kit.jpg" alt="تجهيز أدوات طبية معقّمة قبل بدء الرعاية" width="1536" height="1024" loading="lazy"></div>
   <div class="txt rv">
     <h2>الرعاية تبدأ قبل ما نوصل بيتك</h2>
     <p>نجهّز الأدوات المعقّمة ونراجع حالة المريض مع الأسرة قبل بدء الاشتراك، عشان يوصل الكادر جاهز بكل اللي يحتاجه.</p>
@@ -153,7 +153,7 @@
     </div>
     <div><a class="btn btn-white" id="partnerBtn" href="#" target="_blank" rel="noopener">تواصل مع فريق الشراكات</a></div>
   </div>
-  <div class="photo rv"><img src="img/partners.jpg" alt="اجتماع تنسيق بين ممثلة أفنان ومسؤول في مستشفى" width="1600" height="900" loading="lazy"></div>
+  <div class="photo rv"><img src="img/partners.jpg" alt="اجتماع تنسيق بين ممثلة أفنان ومسؤول في مستشفى" width="1536" height="1024" loading="lazy"></div>
 </div></section>
 
 <section class="sec" id="programs"><div class="wrap">
@@ -177,7 +177,7 @@
 
 <section class="sec" id="guide"><div class="wrap">
   <div class="sec-head"><div><h2>نصائح تساعدك ترعى أحبابك في البيت</h2><p>مقالات قصيرة وعملية، كتبناها للأسر اللي ترعى مريض أو كبير في السن.</p></div></div>
-  <div class="guide" id="guideGrid"></div>
+  <div class="guide" id="guideGrid">{{GUIDE_CARDS}}</div>
 </div></section>
 
 <section class="sec mist" id="faq"><div class="wrap faq-grid">
@@ -193,7 +193,7 @@
 
 <section class="sec"><div class="wrap">
   <div class="cta rv">
-    <img src="img/elderly-care.jpg" alt="" width="1600" height="900" loading="lazy">
+    <img src="img/elderly-care.jpg" alt="" width="1536" height="1024" loading="lazy">
     <div class="in"><h2>أفنان الفائقة.. رعايتهم في راحة بيتهم</h2><p>كلّمنا الآن، ونرتّب لك الرعاية المناسبة في أقرب وقت.</p>
       <div class="btns"><a class="btn btn-white" href="#book">اطلب الرعاية</a><a class="btn btn-navy" id="ctaWa" href="#" target="_blank" rel="noopener">راسلنا على واتساب</a></div></div>
   </div>
@@ -331,7 +331,6 @@ const ARTICLES={{ARTICLES_JSON}};
 const DISCLAIMER="هذا المحتوى للتوعية العامة ولا يغني عن استشارة الطبيب. في الحالات الطارئة اتصل بالإسعاف على 997.";
 
 const guideGrid=document.getElementById("guideGrid");
-guideGrid.innerHTML=ARTICLES.map(a=>`<button type="button" class="art rv" data-art="${a.id}"><div class="im"><img src="${a.img}" alt="" width="1600" height="900" loading="lazy"></div><div class="bd"><div class="meta"><span>${a.cat}</span><span>${a.mins} دقائق قراءة</span></div><h3>${a.title}</h3><p>${a.ex}</p><span class="read">اقرأ المقال ←</span></div></button>`).join("");
 const reader=document.getElementById("reader");let curArt=0,lastFocus=null;
 function openArt(id){
   const i=ARTICLES.findIndex(a=>a.id===id); if(i<0) return; curArt=i; const a=ARTICLES[i];
@@ -346,7 +345,7 @@ function openArt(id){
   try{history.replaceState(null,"","#"+a.id)}catch(_){}
 }
 function closeArt(){if(reader.hidden)return;reader.hidden=true;document.body.style.overflow="";try{history.replaceState(null,"","#guide")}catch(_){}if(lastFocus)lastFocus.focus({preventScroll:true})}
-guideGrid.addEventListener("click",e=>{const c=e.target.closest("[data-art]");if(c)openArt(c.dataset.art)});
+guideGrid.addEventListener("click",e=>{const c=e.target.closest("[data-art]");if(!c||e.ctrlKey||e.metaKey||e.shiftKey||e.button)return;e.preventDefault();openArt(c.dataset.art)});
 reader.addEventListener("click",e=>{if(e.target.closest("[data-rclose]"))closeArt();if(e.target.closest("#rBook"))closeArt()});
 document.getElementById("rNext").onclick=()=>openArt(ARTICLES[(curArt+1)%ARTICLES.length].id);
 document.addEventListener("keydown",e=>{if(e.key==="Escape")closeArt()});

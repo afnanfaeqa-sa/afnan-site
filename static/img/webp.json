@@ -1,0 +1,174 @@
+{
+ "img/chairman": [
+  240
+ ],
+ "img/chairman-poster": [
+  480,
+  800,
+  900
+ ],
+ "img/diabetes": [
+  480,
+  800,
+  1200,
+  1536
+ ],
+ "img/elderly-care": [
+  480,
+  800,
+  1200,
+  1536
+ ],
+ "img/elderly-walk": [
+  480,
+  800,
+  1200,
+  1536
+ ],
+ "img/guide-blood-pressure": [
+  480,
+  800,
+  1200,
+  1350
+ ],
+ "img/guide-catheter-care": [
+  480,
+  800,
+  1200,
+  1350
+ ],
+ "img/guide-dehydration": [
+  480,
+  800,
+  1200,
+  1350
+ ],
+ "img/guide-nurse-or-companion": [
+  480,
+  800,
+  1200,
+  1350
+ ],
+ "img/hero-elderly": [
+  480,
+  800,
+  1200,
+  1536
+ ],
+ "img/hero-lab": [
+  480,
+  800,
+  1200,
+  1536
+ ],
+ "img/hero-physio": [
+  480,
+  800,
+  1200,
+  1536
+ ],
+ "img/home-nursing": [
+  480,
+  800,
+  1200,
+  1536
+ ],
+ "img/lab-tests": [
+  480,
+  800,
+  1200,
+  1536
+ ],
+ "img/live-in-nurse": [
+  480,
+  800,
+  1200,
+  1536
+ ],
+ "img/logo": [
+  350
+ ],
+ "img/mark": [
+  180
+ ],
+ "img/mother-baby": [
+  480,
+  800,
+  1200,
+  1536
+ ],
+ "img/partners": [
+  480,
+  800,
+  1200,
+  1536
+ ],
+ "img/physio": [
+  480,
+  800,
+  1200,
+  1536
+ ],
+ "img/post-injury": [
+  480,
+  800,
+  1200,
+  1536
+ ],
+ "img/post-surgery": [
+  480,
+  800,
+  1200,
+  1536
+ ],
+ "img/qutaiba-alkhaled": [
+  240
+ ],
+ "img/radiology": [
+  480,
+  800,
+  1200,
+  1536
+ ],
+ "img/sterile-kit": [
+  480,
+  800,
+  1200,
+  1536
+ ],
+ "img/stroke-rehab": [
+  480,
+  800,
+  1200,
+  1536
+ ],
+ "img/team": [
+  480,
+  800,
+  1200,
+  1536
+ ],
+ "img/vision-2030": [
+  560
+ ],
+ "img/vision-cover": [
+  480,
+  512
+ ],
+ "img/vision-story-1": [
+  480,
+  800,
+  1080
+ ],
+ "img/vision-story-2": [
+  480,
+  800,
+  1080
+ ],
+ "img/wound-care": [
+  480,
+  800,
+  1200,
+  1536
+ ]
+}

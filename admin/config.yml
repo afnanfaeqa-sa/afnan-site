@@ -28,6 +28,7 @@ collections:
             fields:
               - { name: image, label: "الصورة (أفقية 1600×900 تقريبًا)", widget: image }
               - { name: alt, label: "وصف الصورة (لجوجل وضعاف البصر)", widget: string }
+              - { name: image_desktop, label: "صورة عريضة للكمبيوتر (اختياري، الأشخاص على اليسار)", widget: image, required: false }
               - { name: tag, label: "الوسم الصغير فوق العنوان", widget: string }
               - { name: title_before, label: "العنوان (الجزء الكحلي)", widget: string }
               - { name: highlight, label: "العنوان (الجزء الأخضر)", widget: string, required: false }
@@ -113,6 +114,16 @@ collections:
       - { name: excerpt, label: "ملخص قصير يظهر على الكارت", widget: text }
       - { name: service, label: "الخدمة اللي يحجزها القارئ من المقال", widget: relation, collection: services, value_field: title, search_fields: [title], display_fields: [title] }
       - { name: body, label: "نص المقال", widget: markdown, hint: "استخدم العناوين والقوائم من شريط الأدوات" }
+      - { name: published, label: "تاريخ النشر (اختياري)", widget: string, required: false, hint: "بصيغة 2026-12-24" }
+      - { name: updated, label: "تاريخ آخر تعديل (اختياري)", widget: string, required: false, hint: "بصيغة 2026-12-24" }
+      - name: sources
+        label: "المصادر (اختياري)"
+        label_singular: "مصدر"
+        widget: list
+        required: false
+        fields:
+          - { name: title, label: "اسم المصدر", widget: string }
+          - { name: url, label: "الرابط", widget: string }
       - { name: hidden, label: "إخفاء المقال", widget: boolean, default: false, required: false }
 
   # ---------------------------------------------------------------- services
@@ -147,6 +158,10 @@ collections:
       - { name: description, label: "وصف قصير", widget: text }
       - { name: includes, label: "ماذا تشمل الخدمة", label_singular: "بند", widget: list, field: { name: item, label: "بند", widget: string } }
       - { name: suitable_for, label: "لمن تناسب", label_singular: "فئة", widget: list, field: { name: item, label: "فئة", widget: string } }
+      - { name: image_alt, label: "وصف الصورة (اختياري)", widget: string, required: false }
+      - { name: seo_title, label: "عنوان جوجل (اختياري)", widget: string, required: false, hint: "يظهر في نتائج البحث. الأفضل أقل من 60 حرفًا" }
+      - { name: seo_description, label: "وصف جوجل (اختياري)", widget: text, required: false, hint: "حوالي 150 حرفًا" }
+      - { name: updated, label: "تاريخ آخر تعديل للمحتوى", widget: string, required: false, hint: "بصيغة 2026-12-24" }
       - { name: hidden, label: "إخفاء الخدمة", widget: boolean, default: false, required: false }
 
   # ---------------------------------------------------------------- nurses

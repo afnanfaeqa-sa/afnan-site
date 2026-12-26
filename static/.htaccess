@@ -19,6 +19,11 @@ RewriteCond %{THE_REQUEST} \s/index\.html[\s?] [NC]
 RewriteRule ^ / [R=301,L]
 RewriteCond %{THE_REQUEST} \s/([^/?\s]+)\.html[\s?] [NC]
 RewriteRule ^ /%1 [R=301,L]
+# a folder without an index page (e.g. /img/) goes to the home page instead of showing its file list
+RewriteCond %{REQUEST_FILENAME} -d
+RewriteCond %{REQUEST_FILENAME}/index.html !-f
+RewriteCond %{REQUEST_FILENAME}/index.php !-f
+RewriteRule ^(.+?)/?$ / [R=301,L]
 # /page serves page.html
 RewriteCond %{REQUEST_FILENAME} !-d
 RewriteCond %{DOCUMENT_ROOT}/$1.html -f

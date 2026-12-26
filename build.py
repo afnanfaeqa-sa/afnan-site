@@ -102,10 +102,14 @@ def render_slides():
     out = []
     for i, s in enumerate(load("slides.json").get("slides", [])):
         tag = "h1" if i == 0 else "h2"
-        title = esc(s.get("title_before")) + (f' <em>{esc(s.get("highlight"))}</em>' if s.get("highlight") else "") + (" " + esc(s.get("title_after")) if s.get("title_after") else "")
+        title = esc(s.get("title_before")) + (f' <em>{esc(s.get("highlight"))}</em>' if s.get("highlight") else "") + (("" if str(s["title_after"]).startswith("،") else " ") + esc(s.get("title_after")) if s.get("title_after") else "")
         b2 = f'<a class="btn btn-outline" href="{esc(s.get("button2_link") or "#services")}">{esc(s.get("button2_text"))}</a>' if s.get("button2_text") else ""
+        dimg = img(s.get("image_desktop"))   # wide photo for computers; phones use "image"
+        w = re.sub(r"\.(jpe?g|png)$", "", dimg)
+        wset = f"{w}-1200.webp 1200w, {w}.webp 1536w" if w and os.path.exists(P("static", f"{w}-1200.webp")) else dimg
+        wide = f'<source media="(min-width: 821px)" sizes="100vw" srcset="{esc(wset)}">' if dimg else ""
         out.append(f'''    <div class="slide{" on" if i == 0 else ""}">
-      <img src="{esc(img(s.get("image")))}" alt="{esc(s.get("alt"))}" width="1600" height="900"{' fetchpriority="high"' if i == 0 else ""}>
+      <picture>{wide}<img src="{esc(img(s.get("image")))}" alt="{esc(s.get("alt"))}" width="1536" height="1024" sizes="(max-width: 1080px) 125vw, 100vw"{' fetchpriority="high"' if i == 0 else ' loading="lazy"'}></picture>
       <div class="wrap"><div class="slide-txt">
         <span class="tag">{esc(s.get("tag"))}</span>
         <{tag}>{title}</{tag}>
@@ -117,7 +121,7 @@ def render_slides():
 
 def render_featured():
     return "\n".join(
-        f'    <a class="fcard rv" href="{esc(f.get("link"))}"><div class="im"><img src="{esc(img(f.get("image")))}" alt="{esc(f.get("alt"))}" width="1600" height="900" loading="lazy"></div><div class="bd"><h3>{esc(f.get("title"))}</h3><p>{esc(f.get("text"))}</p><span class="go">تفاصيل الخدمة ←</span></div></a>'
+        f'    <a class="fcard rv" href="{esc(f.get("link"))}"><div class="im"><img src="{esc(img(f.get("image")))}" alt="{esc(f.get("alt"))}" width="1536" height="1024" loading="lazy"></div><div class="bd"><h3>{esc(f.get("title"))}</h3><p>{esc(f.get("text"))}</p><span class="go">تفاصيل الخدمة ←</span></div></a>'
         for f in load("home.json").get("featured", []))
 
 def render_reviews():
@@ -130,9 +134,22 @@ def render_faq():
         f'<details{" open" if i == 0 else ""}><summary>{esc(q.get("q"))}</summary><p>{esc(q.get("a"))}</p></details>'
         for i, q in enumerate(load("faq.json").get("faq", [])))
 
+# guide cards are real links in the HTML (search engines follow them); a click still opens the quick reader
+def render_guide_cards(items=None, reader=True):
+    return "".join(
+        f'<a class="art rv" href="guide-{a["_slug"]}.html"{(" data-art=" + chr(34) + a["_slug"] + chr(34)) if reader else ""}><div class="im"><img src="{esc(img(a.get("image")))}" alt="" width="1536" height="1024" loading="lazy"></div>'
+        f'<div class="bd"><div class="meta"><span>{esc(a.get("label"))}</span><span>{esc(a.get("minutes", 3))} دقائق قراءة</span></div><h3>{esc(a.get("title"))}</h3><p>{esc(a.get("excerpt"))}</p><span class="read">اقرأ المقال ←</span></div></a>'
+        for a in (ARTICLES if items is None else items))
+
+def sources_html(a):
+    src = [x for x in a.get("sources", []) if x.get("url")]
+    if not src:
+        return ""
+    return ('<div class="sources"><b>المصادر</b><ol>' + "".join(f'<li><a href="{esc(x["url"])}" target="_blank" rel="noopener">{esc(x.get("title") or x["url"])}</a></li>' for x in src) + "</ol></div>")
+
 def articles_json():
     arr = [{"id": a["_slug"], "img": img(a.get("image")), "cat": a.get("label", ""), "mins": a.get("minutes", 3),
-            "svc": a.get("service", ""), "title": a.get("title", ""), "ex": a.get("excerpt", ""), "body": markdown(a.get("body"))}
+            "svc": a.get("service", ""), "title": a.get("title", ""), "ex": a.get("excerpt", ""), "body": markdown(a.get("body")) + sources_html(a)}
            for a in ARTICLES]
     return json.dumps(arr, ensure_ascii=False).replace("</", "<\\/")
 
@@ -143,6 +160,7 @@ home = (home.replace("{{SLIDES}}", render_slides())
             .replace("{{REVIEWS}}", render_reviews())
             .replace("{{FAQ}}", render_faq())
             .replace("{{ARTICLES_JSON}}", articles_json())
+            .replace("{{GUIDE_CARDS}}", render_guide_cards())
             .replace("{{STAFF}}", esc(STAFF))
             .replace("{{SVC_COUNT}}", str(len(SERVICES))))
 
@@ -179,6 +197,7 @@ def page_ld(name, desc, path, kind="WebPage"):
             {"@type": "ListItem", "position": 1, "name": "الرئيسية", "item": SITE_URL + "/"},
             {"@type": "ListItem", "position": 2, "name": name, "item": url}]}]}
     return '<script type="application/ld+json">' + json.dumps(g, ensure_ascii=False) + "</script>"
+
 
 def head(title, desc, svc="", extra="", image="img/elderly-walk.jpg", path=""):
     if SITE_URL and not PREVIEW and not image.startswith("http"):
@@ -250,10 +269,22 @@ _org = {"@context": "https://schema.org", "@type": "MedicalBusiness", "@id": f"{
         "areaServed": {"@type": "Country", "name": "المملكة العربية السعودية"},
         "openingHoursSpecification": {"@type": "OpeningHoursSpecification",
             "dayOfWeek": ["Saturday", "Sunday", "Monday", "Tuesday", "Wednesday", "Thursday", "Friday"], "opens": "00:00", "closes": "23:59"},
-        "sameAs": settings.get("same_as") or ["https://www.wikidata.org/wiki/Q142198346", "https://www.instagram.com/afnan_alfaeqa/", "https://x.com/Afnan_alfaeqa"],
+        "contactPoint": [
+            {"@type": "ContactPoint", "telephone": "920005284", "contactType": "customer service", "areaServed": "SA", "availableLanguage": "ar"},
+            {"@type": "ContactPoint", "telephone": CALL_NUM, "contactType": "reservations", "areaServed": "SA", "availableLanguage": "ar"}],
+        "identifier": [{"@type": "PropertyValue", "propertyID": "رقم الترخيص الطبي", "value": "1400091577"},
+                       {"@type": "PropertyValue", "propertyID": "السجل التجاري", "value": "7053931882"}],
+        "sameAs": settings.get("same_as") or ["https://www.wikidata.org/wiki/Q142198346", "https://www.instagram.com/afnan_alfaeqa/", "https://x.com/Afnan_alfaeqa",
+                                              "https://www.tiktok.com/@afnan_alfaeqa", "https://www.facebook.com/afnanalfaeqa", "https://www.youtube.com/@Afnan_alfaeqa",
+                                              "https://www.linkedin.com/company/afnan-alfaeqa"],
         "hasOfferCatalog": {"@type": "OfferCatalog", "name": "خدمات الرعاية المنزلية", "itemListElement": [
             {"@type": "Offer", "itemOffered": {"@type": "Service", "name": s["title"], "url": f"{SITE_URL}/{s['_slug']}.html"}} for s in SERVICES]}}
 ORG_LD = ('<script type="application/ld+json">' + json.dumps(_org, ensure_ascii=False) + "</script>\n") if SITE_URL and not PREVIEW else ""
+# the home page FAQ, as structured data (same questions and answers the page shows)
+HOME_FAQ_LD = ('<script type="application/ld+json">' + json.dumps({"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [
+    {"@type": "Question", "name": q["q"], "acceptedAnswer": {"@type": "Answer", "text": q["a"]}} for q in load("faq.json").get("faq", [])]}, ensure_ascii=False) + "</script>\n") if SITE_URL and not PREVIEW else ""
+# short form of the same organisation for the @graph of inner pages (same @id, so search engines join them)
+ORG_NODE = {"@type": "MedicalBusiness", "@id": f"{SITE_URL}/#org", "name": _org["name"], "url": f"{SITE_URL}/", "logo": f"{SITE_URL}/img/logo.png", "telephone": CALL_NUM}
 write("index.html", f'''<!doctype html>
 <html lang="ar" dir="rtl">
 <head>
@@ -267,7 +298,7 @@ write("index.html", f'''<!doctype html>
 <meta property="og:locale" content="ar_SA">
 <meta property="og:url" content="{SITE_URL}/">
 <meta name="twitter:card" content="summary_large_image">
-{ORG_LD}{home[:i].strip()}
+{ORG_LD}{HOME_FAQ_LD}{home[:i].strip()}
 <style>body{{margin:0}} img{{max-width:100%}}</style>
 </head>
 <body>
@@ -278,8 +309,42 @@ write("index.html", f'''<!doctype html>
 </html>
 ''')
 
+SERVICE_FAQ = [
+    [
+        "هل تتوفر الخدمة في مدينتي؟",
+        "نعم، نرسل كوادرنا إلى جميع مناطق المملكة الـ 13. اختر مدينتك في نموذج الحجز وسيرتّب فريقنا الخدمة."
+    ],
+    [
+        "هل تقدمون زيارات منفردة؟",
+        "لا، خدماتنا باشتراك فقط، من شهر واحد حتى سنة كاملة، عشان يكون للحالة خطة رعاية واضحة وفريق ثابت يتابعها."
+    ],
+    [
+        "هل أقدر أختار ممرض أو ممرضة؟",
+        "نعم، لدينا ممرضون وممرضات، ويمكنك تحديد تفضيلك عند التواصل معنا."
+    ],
+    [
+        "هل أحتاج تقريرًا أو وصفة طبية؟",
+        "بعض الإجراءات تحتاج تقريرًا أو وصفة من الطبيب المعالج. سيوضح لك فريقنا المطلوب عند مراجعة الحالة."
+    ],
+    [
+        "كيف يتم الدفع؟",
+        "يتم السداد خلال 24 ساعة من تقديم الخدمة، عبر مدى أو فيزا أو Apple Pay أو التقسيط بتابي وتمارا."
+    ]
+]
+
+def faq_ld(items):
+    return {"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": q, "acceptedAnswer": {"@type": "Answer", "text": a}} for q, a in items]}
+
+def ld_script(graph):
+    if not SITE_URL or PREVIEW:
+        return ""
+    return '<script type="application/ld+json">' + json.dumps({"@context": "https://schema.org", "@graph": graph}, ensure_ascii=False) + "</script>"
+
+def crumbs_ld(items):
+    return {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": i + 1, "name": n, "item": f"{SITE_URL}/{u}"} for i, (n, u) in enumerate(items)]}
+
 def scard(s):
-    return (f'<a class="scard rv" href="{s["_slug"]}.html" data-c="{s["section"]}"><div class="im"><img src="{esc(img(s.get("image")))}" alt="" width="1600" height="900" loading="lazy"></div>'
+    return (f'<a class="scard rv" href="{s["_slug"]}.html" data-c="{s["section"]}"><div class="im"><img src="{esc(img(s.get("image")))}" alt="" width="1536" height="1024" loading="lazy"></div>'
             f'<div class="bd"><span class="c">{SECNAME[s["section"]]}</span><h3>{esc(s["title"])}</h3><p>{esc(s.get("description"))}</p><span class="go">تفاصيل الخدمة ←</span></div></a>')
 
 for s in SERVICES:
@@ -291,10 +356,12 @@ for s in SERVICES:
     desc = f"{tt} من مركز أفنان الفائقة: {d} خدمة على مدار الساعة في جميع مناطق المملكة. احجز عبر واتساب."
     if len(desc) > 160:
         desc = desc.replace(" احجز عبر واتساب.", "")
-    ld = {"@context": "https://schema.org", "@type": "Service", "name": t, "serviceType": t, "description": d,
-          "areaServed": {"@type": "Country", "name": "المملكة العربية السعودية"},
-          "provider": {"@type": "MedicalBusiness", "name": "مركز أفنان الفائقة للخدمات الطبية", "telephone": CALL_NUM}}
-    extra = '<script type="application/ld+json">' + json.dumps(ld, ensure_ascii=False) + "</script>"
+    desc = s.get("seo_description") or desc
+    url = f"{SITE_URL}/{slug}"
+    extra = ld_script([ORG_NODE,
+        {"@type": "Service", "@id": url + "#service", "name": t, "serviceType": t, "description": d, "url": url, "image": f"{SITE_URL}/{simg}",
+         "areaServed": {"@type": "Country", "name": "المملكة العربية السعودية"}, "provider": {"@id": f"{SITE_URL}/#org"}},
+        crumbs_ld([("الرئيسية", ""), ("الخدمات", "services"), (t, slug)]), faq_ld(SERVICE_FAQ)])
     rel = [x for x in SERVICES if x["section"] == cat and x["_slug"] != slug]
     rel = (rel + [x for x in SERVICES if x["section"] != cat])[:3]
     arts = [a for a in ARTICLES if a.get("related_section") == cat]
@@ -302,7 +369,7 @@ for s in SERVICES:
     arts_html = ""
     if arts:
         arts_html = '<div class="block rv"><h2>من دليلك الصحي</h2><div class="rel-arts">' + "".join(
-            f'<a class="rel-art" href="guide-{a["_slug"]}.html"><img src="{esc(img(a.get("image")))}" alt="" width="1600" height="900" loading="lazy"><div><small>{esc(a.get("label"))}</small><b>{esc(a.get("title"))}</b></div></a>'
+            f'<a class="rel-art" href="guide-{a["_slug"]}.html"><img src="{esc(img(a.get("image")))}" alt="" width="1536" height="1024" sizes="130px" loading="lazy"><div><small>{esc(a.get("label"))}</small><b>{esc(a.get("title"))}</b></div></a>'
             for a in arts) + "</div></div>"
     inc = "".join(f'<div class="inc"><span class="ck">{TICK}</span><span>{esc(x)}</span></div>' for x in s.get("includes", []))
     who = "".join(f"<span>{esc(x)}</span>" for x in s.get("suitable_for", []))
@@ -316,7 +383,7 @@ for s in SERVICES:
     <div class="facts"><span>{TICK}كادر مرخّص</span><span>{TICK}متاح 24/7</span><span>{TICK}جميع مناطق المملكة</span><span>{TICK}ممرض أو ممرضة</span><span>{TICK}اشتراك من شهر لسنة</span></div>
     <div class="btns"><a class="btn btn-green" href="#book">احجز {esc(t)}</a><a class="btn btn-outline" id="heroWa" href="#" target="_blank" rel="noopener">استفسر على واتساب</a></div>
   </div>
-  <div class="svc-photo"><img src="{esc(simg)}" alt="{esc(t)} من مركز أفنان الفائقة" width="1600" height="900" fetchpriority="high"><div class="float"><span class="live" style="display:inline-flex"><i></i>متاحون الآن</span></div></div>
+  <div class="svc-photo"><img src="{esc(simg)}" alt="{esc(s.get("image_alt") or (t + " من مركز أفنان الفائقة"))}" width="1536" height="1024" sizes="(max-width: 900px) 112vw, 760px" fetchpriority="high"><div class="float"><span class="live" style="display:inline-flex"><i></i>متاحون الآن</span></div></div>
 </div></section>
 
 <section class="sec" style="padding-top:40px"><div class="wrap svc-layout">
@@ -330,11 +397,7 @@ for s in SERVICES:
       <li><b>نبدأ الرعاية</b><span>يبدأ الكادر الرعاية في بيتكم حسب الخطة المتفق عليها.</span></li>
     </ol></div>
     <div class="block rv"><h2>أسئلة عن {esc(t)}</h2>
-      <details open><summary>هل تتوفر الخدمة في مدينتي؟</summary><p>نعم، نرسل كوادرنا إلى جميع مناطق المملكة الـ 13. اختر مدينتك في نموذج الحجز وسيرتّب فريقنا الخدمة.</p></details>
-      <details><summary>هل تقدمون زيارات منفردة؟</summary><p>لا، خدماتنا باشتراك فقط، من شهر واحد حتى سنة كاملة، عشان يكون للحالة خطة رعاية واضحة وفريق ثابت يتابعها.</p></details>
-      <details><summary>هل أقدر أختار ممرض أو ممرضة؟</summary><p>نعم، لدينا ممرضون وممرضات، ويمكنك تحديد تفضيلك عند التواصل معنا.</p></details>
-      <details><summary>هل أحتاج تقريرًا أو وصفة طبية؟</summary><p>بعض الإجراءات تحتاج تقريرًا أو وصفة من الطبيب المعالج. سيوضح لك فريقنا المطلوب عند مراجعة الحالة.</p></details>
-      <details><summary>كيف يتم الدفع؟</summary><p>يتم السداد خلال 24 ساعة من تقديم الخدمة، عبر مدى أو فيزا أو Apple Pay أو التقسيط بتابي وتمارا.</p></details>
+      {"".join(f'<details{" open" if i == 0 else ""}><summary>{esc(q)}</summary><p>{esc(a)}</p></details>' for i, (q, a) in enumerate(SERVICE_FAQ))}
     </div>
     {arts_html}
   </div>
@@ -353,14 +416,14 @@ for s in SERVICES:
 </div></section>
 
 <section class="sec"><div class="wrap">
-  <div class="cta rv"><img src="{esc(simg)}" alt="" width="1600" height="900" loading="lazy">
+  <div class="cta rv"><img src="{esc(simg)}" alt="" width="1536" height="1024" sizes="(max-width: 900px) 135vw, 1200px" loading="lazy">
     <div class="in"><h2>أفنان الفائقة.. رعايتهم في راحة بيتهم</h2><p>كلّمنا الآن، ونرتّب لك {esc(t)} في أقرب وقت.</p>
     <div class="btns"><a class="btn btn-white" href="#book">احجز الآن</a><a class="btn btn-navy" id="ctaWa" href="#" target="_blank" rel="noopener">راسلنا على واتساب</a></div></div>
   </div>
 </div></section>
 </main>
 '''
-    write(slug + ".html", head(f"{tt} | مركز أفنان الفائقة", desc, t, extra, simg, slug + ".html") + body + TAIL)
+    write(slug + ".html", head(s.get("seo_title") or f"{tt} | مركز أفنان الفائقة", desc, t, extra, simg, slug + ".html") + body + TAIL)
 
 # ------------------------------------------------------------------ standalone article pages (/guide-<slug>): own URL, canonical, schema
 def article_page(a):
@@ -368,23 +431,23 @@ def article_page(a):
     path = f"guide-{slug}.html"
     aimg = img(a.get("image"))
     desc = str(a.get("excerpt", ""))
-    ld = ""
-    if SITE_URL and not PREVIEW:
-        url = f"{SITE_URL}/guide-{slug}"
-        ld = '<script type="application/ld+json">' + json.dumps({"@context": "https://schema.org", "@graph": [
-            {"@type": "Article", "@id": url + "#article", "headline": title, "description": desc, "inLanguage": "ar", "mainEntityOfPage": url,
-             "image": f"{SITE_URL}/{aimg}", "publisher": {"@id": SITE_URL + "/#org"}},
-            {"@type": "BreadcrumbList", "itemListElement": [
-                {"@type": "ListItem", "position": 1, "name": "الرئيسية", "item": SITE_URL + "/"},
-                {"@type": "ListItem", "position": 2, "name": "دليلك الصحي", "item": SITE_URL + "/#guide"},
-                {"@type": "ListItem", "position": 3, "name": title, "item": url}]}]}, ensure_ascii=False) + "</script>"
+    url = f"{SITE_URL}/guide-{slug}"
+    art = {"@type": "Article", "@id": url + "#article", "headline": title, "description": desc, "inLanguage": "ar", "mainEntityOfPage": url,
+           "image": f"{SITE_URL}/{aimg}", "author": {"@id": SITE_URL + "/#org"}, "publisher": {"@id": SITE_URL + "/#org"}}
+    if a.get("published"):
+        art["datePublished"] = a["published"]
+    if a.get("updated") or a.get("published"):
+        art["dateModified"] = a.get("updated") or a["published"]
+    if a.get("sources"):
+        art["citation"] = [x.get("url") for x in a["sources"] if x.get("url")]
+    ld = ld_script([ORG_NODE, art, crumbs_ld([("الرئيسية", ""), ("دليلك الصحي", "#guide"), (title, f"guide-{slug}")])])
     body_html = markdown(a.get("body")).replace("<h3>", "<h2>").replace("</h3>", "</h2>")
     svc_slug = SLUG.get(svc)
     rel = [x for x in ARTICLES if x is not a][:2]
     rel_html = ""
     if rel:
         rel_html = '<div class="block"><h2>اقرأ أيضًا</h2><div class="rel-arts">' + "".join(
-            f'<a class="rel-art" href="guide-{x["_slug"]}.html"><img src="{esc(img(x.get("image")))}" alt="" width="1600" height="900" loading="lazy"><div><small>{esc(x.get("label"))}</small><b>{esc(x.get("title"))}</b></div></a>'
+            f'<a class="rel-art" href="guide-{x["_slug"]}.html"><img src="{esc(img(x.get("image")))}" alt="" width="1536" height="1024" sizes="130px" loading="lazy"><div><small>{esc(x.get("label"))}</small><b>{esc(x.get("title"))}</b></div></a>'
             for x in rel) + "</div></div>"
     svc_link = f'<a class="btn btn-outline" href="{svc_slug}.html">تفاصيل خدمة {esc(svc)}</a>' if svc_slug else ""
     full_title = f"{title} | مركز أفنان الفائقة"
@@ -398,8 +461,9 @@ def article_page(a):
   <article class="reader-body" style="padding-inline:0">
     <div class="reader-meta"><span>{esc(a.get("label"))}</span><span>قراءة {esc(a.get("minutes", 3))} دقائق</span></div>
     <h1 style="font-size:clamp(24px,3.4vw,36px)">{esc(title)}</h1>
-    <div class="reader-hero" style="border-radius:22px"><img src="{esc(aimg)}" alt="{esc(title)}" width="1600" height="900" fetchpriority="high"></div>
+    <div class="reader-hero" style="border-radius:22px"><img src="{esc(aimg)}" alt="{esc(title)}" width="1536" height="1024" sizes="(max-width: 900px) 100vw, 860px" fetchpriority="high"></div>
     <div class="reader-text">{body_html}</div>
+    {sources_html(a)}
     <p class="reader-note">هذه المعلومات للتوعية العامة ولا تغني عن استشارة الطبيب المعالج.</p>
     <div class="reader-cta"><button class="btn btn-green" type="button" data-book data-svc="{esc(svc)}">ابدأ الحجز</button><a class="btn btn-outline" id="heroWa" href="#" target="_blank" rel="noopener">استفسر على واتساب</a>{svc_link}</div>
   </article>
@@ -425,7 +489,7 @@ write("services.html", head("خدماتنا | مركز أفنان الفائقة
   <div class="svc-cards" id="hubGrid">{"".join(scard(x) for x in SERVICES)}</div>
 </div></section>
 <section class="sec" style="padding-top:0"><div class="wrap">
-  <div class="cta"><img src="img/elderly-care.jpg" alt="" width="1600" height="900" loading="lazy">
+  <div class="cta"><img src="img/elderly-care.jpg" alt="" width="1536" height="1024" sizes="(max-width: 900px) 135vw, 1200px" loading="lazy">
     <div class="in"><h2>مش متأكد إيش تحتاج؟</h2><p>راسلنا على واتساب ووصف لنا حالة المريض، ونرشّح لك الخدمة المناسبة.</p>
     <div class="btns"><a class="btn btn-white" id="ctaWa" href="#" target="_blank" rel="noopener">راسلنا على واتساب</a><a class="btn btn-navy" href="index.html#book">احجز من الرئيسية</a></div></div>
   </div>
@@ -688,7 +752,7 @@ if NURSES:
   <div class="nurse-grid">{"".join(ncard(n) for n in NURSES)}</div>
 </div></section>
 <section class="sec" style="padding-top:0"><div class="wrap">
-  <div class="cta"><img src="img/elderly-care.jpg" alt="" width="1600" height="900" loading="lazy">
+  <div class="cta"><img src="img/elderly-care.jpg" alt="" width="1536" height="1024" sizes="(max-width: 900px) 135vw, 1200px" loading="lazy">
     <div class="in"><h2>تحتاجون ممرضة مقيمة؟</h2><p>قولوا لنا عن الحالة، ونرشّح لكم الأنسب من فريقنا.</p>
     <div class="btns"><a class="btn btn-white" href="#book">اطلب الرعاية</a><a class="btn btn-navy" id="ctaWa" href="#" target="_blank" rel="noopener">راسلنا على واتساب</a></div></div>
   </div>
@@ -770,13 +834,18 @@ for f in glob.glob(os.path.join(DIST, "*.html")) + glob.glob(os.path.join(DIST, 
         with open(f, "w", encoding="utf8") as fh:
             fh.write(t2)
 
+# lastmod only where a real edit date is written in the content, so the dates stay true
+LASTMOD = {"about.html": ABOUT_UPDATED}
+LASTMOD.update({f"guide-{a['_slug']}.html": a.get("updated") or a["published"] for a in ARTICLES if a.get("updated") or a.get("published")})
+LASTMOD.update({s["_slug"] + ".html": s["updated"] for s in SERVICES if s.get("updated")})
+LASTMOD["index.html"] = max(LASTMOD.values())
 pages = ["index.html", "services.html"] + [s["_slug"] + ".html" for s in SERVICES] + (["nurses.html"] + [f"nurse-{n['_slug']}.html" for n in NURSES] if NURSES else []) + ["about.html", "qutaiba-al-khalidi.html", "privacy.html", "terms.html"] + [f"guide-{a['_slug']}.html" for a in ARTICLES]
 if PREVIEW or not SITE_URL:
     write("robots.txt", "User-agent: *\nDisallow: /\n" if PREVIEW else "User-agent: *\nAllow: /\n")
 else:
     write("robots.txt", f"User-agent: *\nAllow: /\nDisallow: /admin/\nSitemap: {SITE_URL}/sitemap.xml\n")
     write("sitemap.xml", '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' +
-          "".join(f"  <url><loc>{SITE_URL}/{'' if p == 'index.html' else p}</loc>" + (f"<lastmod>{ABOUT_UPDATED}</lastmod>" if p == "about.html" else "") + "</url>\n" for p in pages) + "</urlset>\n")
+          "".join(f"  <url><loc>{SITE_URL}/{'' if p == 'index.html' else p}</loc>" + (f"<lastmod>{LASTMOD[p]}</lastmod>" if p in LASTMOD else "") + "</url>\n" for p in pages) + "</urlset>\n")
 
 # ------------------------------------------------------------------ llms.txt (plain summary for AI assistants; only what the site itself says)
 if SITE_URL and not PREVIEW:
@@ -808,6 +877,28 @@ def _fix_img(m):
 for f in glob.glob(os.path.join(DIST, "*.html")):
     t = open(f, encoding="utf8").read()
     t2 = re.sub(r"<img\b[^>]*>", _fix_img, t)
+    if t2 != t:
+        open(f, "w", encoding="utf8").write(t2)
+
+# ------------------------------------------------------------------ WebP photos (made by tools/make_webp.py, listed in img/webp.json): smaller files, right width per screen
+_wm = os.path.join(DIST, "img", "webp.json")
+WEBP = json.load(open(_wm, encoding="utf8")) if os.path.exists(_wm) else {}
+if os.path.exists(_wm):
+    os.remove(_wm)
+def _webp(m):
+    tag = m.group(0)
+    sm = re.search(r'\ssrc="(/?)(img/[^"?#]+)\.(?:jpe?g|png)"', tag)
+    if not sm or sm.group(2) not in WEBP:
+        return tag
+    lead, base, ws = sm.group(1), sm.group(2), sorted(WEBP[sm.group(2)])
+    new = tag.replace(sm.group(0), f' src="{lead}{base}.webp"', 1)
+    if len(ws) > 1 and "srcset=" not in new:
+        srcset = ", ".join(f"{lead}{base}{'' if w == ws[-1] else '-' + str(w)}.webp {w}w" for w in ws)
+        new = new.replace("<img", f'<img srcset="{srcset}"' + ("" if " sizes=" in new else ' sizes="(max-width: 760px) 92vw, 640px"'), 1)
+    return new
+for f in glob.glob(os.path.join(DIST, "*.html")):
+    t = open(f, encoding="utf8").read()
+    t2 = re.sub(r"<img\b[^>]*>", _webp, t)
     if t2 != t:
         open(f, "w", encoding="utf8").write(t2)
 

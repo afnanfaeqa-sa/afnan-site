@@ -4,6 +4,8 @@ RewriteCond %{HTTPS} off
 RewriteRule ^ https://%{HTTP_HOST}%{REQUEST_URI} [L,R=301]
 RewriteCond %{HTTP_HOST} ^www\.(.+)$ [NC]
 RewriteRule ^ https://%1%{REQUEST_URI} [L,R=301]
+# /care/ itself has no page: send it home instead of listing the files
+RewriteRule ^$ / [R=301,L]
 RewriteCond %{THE_REQUEST} \s/care/([a-z-]+)\.html[\s?] [NC]
 RewriteRule ^ /care/%1 [R=301,L]
 RewriteRule ^([a-z-]+)/$ /care/$1 [R=301,L]
