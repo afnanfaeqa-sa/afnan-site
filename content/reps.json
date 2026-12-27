@@ -193,6 +193,19 @@
    "tiktok_pixel": "",
    "snap_pixel": "",
    "google_tag": ""
+  },
+  {
+   "code": "NURSE",
+   "name": "مركز أفنان الفائقة",
+   "slug": "nurse",
+   "theme": "layl",
+   "subdomains": ["nurse"],
+   "phone": "966555288906",
+   "wa_text": "السلام عليكم، أبي ممرضة مقيمة في البيت",
+   "meta_pixel": "",
+   "tiktok_pixel": "",
+   "snap_pixel": "",
+   "google_tag": ""
   }
  ]
 }
